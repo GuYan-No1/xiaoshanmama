@@ -1,0 +1,437 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 200rpx;
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* 进度区 */
+.progress-section {
+  margin-bottom: 40rpx;
+}
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+.progress-label {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #e0782e;
+}
+.progress-dish {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+.progress-dish-img {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  flex-shrink: 0;
+  background: #f7f1e8;
+}
+.progress-dish-emoji {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  background: #fff5e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  flex-shrink: 0;
+}
+.progress-dish-name {
+  font-size: 23rpx;
+  color: #9a8b78;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.progress-track {
+  height: 16rpx;
+  background: #f0e7d8;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffb457, #f7a83e 55%, #ff8f4d);
+  border-radius: 999rpx;
+  transition: width 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+/* 流光扫过，让进度条更有活力 */
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60rpx;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: progressShine 2.2s ease-in-out infinite;
+}
+@keyframes progressShine {
+  0% { transform: translateX(-80rpx); }
+  60%, 100% { transform: translateX(700rpx); }
+}
+.step-dots {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+.step-dot {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: #f0e7d8;
+  color: #a89a87;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-dot.done {
+  background: #7fbf8a;
+  color: #fff;
+}
+.step-dot.current {
+  background: linear-gradient(135deg, #ffb457, #ff8f4d);
+  color: #fff;
+  box-shadow: 0 6rpx 16rpx rgba(247, 150, 60, 0.5);
+  transform: scale(1.15);
+  animation: dotPulse 1.8s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 6rpx 16rpx rgba(247, 150, 60, 0.5), 0 0 0 0 rgba(247, 150, 60, 0.35); }
+  50% { box-shadow: 0 6rpx 16rpx rgba(247, 150, 60, 0.5), 0 0 0 12rpx rgba(247, 150, 60, 0); }
+}
+
+/* 步骤切换方向动画（手沾水也能看清是前进还是后退） */
+@keyframes slideNext {
+  from { opacity: 0; transform: translateX(60rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slidePrev {
+  from { opacity: 0; transform: translateX(-60rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.slide-next {
+  animation: slideNext 0.28s ease-out;
+}
+.slide-prev {
+  animation: slidePrev 0.28s ease-out;
+}
+
+/* 步骤卡片 */
+.stage-card {
+  /* 顶部为步骤状态图（240rpx）留位，正文从图下方开始 */
+  padding: 300rpx 40rpx 48rpx;
+  min-height: 680rpx;
+  position: relative;
+  overflow: hidden;
+}
+/* 序号降级为轻量角标：不再用巨型水印抢焦点 */
+.stage-watermark {
+  position: absolute;
+  left: 40rpx;
+  right: auto;
+  top: 48rpx;
+  font-size: 96rpx;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(247, 168, 62, 0.16);
+  pointer-events: none;
+  z-index: 0;
+}
+.stage-card > view,
+.stage-card > text {
+  position: relative;
+  z-index: 1;
+}
+/* 水印自身回到下层；同样要覆盖 .stage-card > view 的 position:relative */
+.stage-card > .stage-watermark {
+  position: absolute;
+  left: 40rpx;
+  right: auto;
+  top: 48rpx;
+  z-index: 0;
+}
+/* 当前步骤的菜品状态图：右上角佐证小图，240×240 正方形，不抢正文焦点 */
+/* 注意：.stage-card > view 会把所有直接子元素强制 position:relative，
+   必须用同等或更高特异性的选择器覆盖，否则图片会掉到正文流里、顶部留白 */
+.stage-card > .stage-visual {
+  position: absolute;
+  top: 40rpx;
+  right: 40rpx;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  background: #fff3e6;
+  z-index: 2;
+}
+.stage-visual-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  border: 3rpx dashed #f0d9b8;
+  background: #fffaf2;
+}
+.stage-visual-empty-icon {
+  font-size: 56rpx;
+  opacity: 0.55;
+}
+.stage-visual-empty-text {
+  font-size: 22rpx;
+  color: #b6a48c;
+}
+.stage-visual-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.stage-visual-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90rpx;
+  background: linear-gradient(to top, rgba(40, 25, 10, 0.45), transparent);
+  pointer-events: none;
+}
+.stage-visual-label {
+  position: absolute;
+  left: 24rpx;
+  bottom: 18rpx;
+  z-index: 2;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #fff;
+}
+.stage-number {
+  display: inline-block;
+  font-size: 22rpx;
+  font-weight: 800;
+  letter-spacing: 3rpx;
+  color: #e08a2e;
+  background: #fff2e2;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+}
+.stage-title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 800;
+  color: #3a2e1e;
+  margin-top: 24rpx;
+  line-height: 1.3;
+}
+.stage-time {
+  display: inline-block;
+  font-size: 24rpx;
+  color: #9a8b78;
+  background: #f7f3ec;
+  padding: 10rpx 20rpx;
+  border-radius: 12rpx;
+  margin-top: 18rpx;
+}
+.stage-divider {
+  height: 2rpx;
+  background: #f4efe6;
+  margin: 28rpx 0;
+}
+.stage-desc {
+  display: block;
+  font-size: 40rpx;
+  color: #4a3e2d;
+  line-height: 1.65;
+  font-weight: 500;
+}
+.stage-tip {
+  display: flex;
+  align-items: flex-start;
+  background: #fff8e8;
+  border-radius: 20rpx;
+  padding: 24rpx 26rpx;
+  margin-top: 36rpx;
+  gap: 16rpx;
+}
+.stage-tip-icon {
+  font-size: 36rpx;
+}
+.stage-tip-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.stage-tip-label {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #b5823c;
+}
+.stage-tip-text {
+  font-size: 28rpx;
+  color: #8a6a42;
+  line-height: 1.65;
+  margin-top: 8rpx;
+}
+
+/* 下一步预告 */
+.next-preview {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 28rpx 8rpx 0;
+  padding: 20rpx 26rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 18rpx;
+}
+.next-preview-label {
+  font-size: 22rpx;
+  color: #a89a87;
+}
+.next-preview-text {
+  font-size: 24rpx;
+  color: #7a6b57;
+  font-weight: 600;
+}
+
+/* 滑动提示 */
+.swipe-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin: 24rpx 0 0;
+}
+.swipe-hint-icon {
+  font-size: 26rpx;
+  opacity: 0.6;
+}
+.swipe-hint-text {
+  font-size: 22rpx;
+  color: #b0a08a;
+}
+
+/* 完成页 */
+.finish-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60rpx;
+  position: relative;
+}
+/* 庆祝光环 */
+.finish-halo {
+  position: absolute;
+  top: 40rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 183, 87, 0.28) 0%, rgba(255, 183, 87, 0) 70%);
+  animation: haloBreathe 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes haloBreathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+.finish-emoji {
+  font-size: 180rpx;
+  position: relative;
+  z-index: 1;
+  animation: mascotPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes mascotPop {
+  0% { transform: scale(0.3) rotate(-20deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.finish-title {
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #3a2e1e;
+  margin-top: 24rpx;
+  position: relative;
+  z-index: 1;
+}
+.finish-desc {
+  font-size: 30rpx;
+  color: #877966;
+  margin-top: 16rpx;
+  text-align: center;
+  line-height: 1.6;
+}
+.finish-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 28rpx;
+  margin-top: 48rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+.finish-note-icon {
+  font-size: 36rpx;
+}
+.finish-note-text {
+  font-size: 26rpx;
+  color: #8a6a42;
+  line-height: 1.7;
+  flex: 1;
+}
+
+/* 底部控制 */
+.controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx 28rpx calc(24rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 249, 242, 0.97);
+  box-shadow: 0 -8rpx 30rpx rgba(180, 120, 50, 0.08);
+}
+.control-btn {
+  height: 96rpx;
+  line-height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  font-size: 32rpx;
+}
+.control-btn.prev {
+  width: 220rpx;
+  background: #f0e7d8;
+  color: #7a6b57;
+  font-weight: 600;
+}
+.control-btn.next {
+  flex: 1;
+}
+.control-icon {
+  font-size: 34rpx;
+}
+.control-text {
+  font-weight: 700;
+}
+/* 按压反馈 */
+.btn-press {
+  background: #e5d9c4 !important;
+  transform: scale(0.97);
+}
+.btn-press-primary {
+  opacity: 0.85;
+  transform: scale(0.97);
+}

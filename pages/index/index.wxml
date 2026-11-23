@@ -1,0 +1,124 @@
+<view class="page">
+  <!-- 顶部欢迎 -->
+  <view class="hero">
+    <view class="hero-glow hero-glow-a"></view>
+    <view class="hero-glow hero-glow-b"></view>
+    <view class="hero-left">
+      <view class="hero-eyebrow-wrap">
+        <text class="hero-eyebrow">小膳妈妈 · 每天从容下厨</text>
+      </view>
+      <text class="hero-title">{{greeting}}，{{momLabel}} 👋</text>
+      <text class="hero-sub">今天做点什么好吃的？我来一步步教你</text>
+    </view>
+    <view class="hero-mascot">
+      <text class="hero-mascot-emoji">🍳</text>
+    </view>
+  </view>
+
+  <!-- 账户入口已移除：底部 tabBar 可直接进「我的」，首页不再展示同步状态 -->
+
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <text class="search-icon">🔍</text>
+    <input
+      class="search-input"
+      placeholder="搜菜名，比如「番茄炒蛋」"
+      placeholder-class="search-placeholder"
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+      confirm-type="search"
+    />
+    <text class="search-clear" wx:if="{{keyword}}" bindtap="onSearchClear">✕</text>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view class="category-list">
+      <view
+        class="category-chip {{activeCategory === item ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="*this"
+        data-category="{{item}}"
+        bindtap="onCategoryTap"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 今日推荐 -->
+  <view class="section-header" wx:if="{{activeCategory === '全部' && !keyword && featured}}">
+    <view class="section-title-wrap">
+      <text class="section-title"><text class="title-mark"></text>今日推荐</text>
+      <text class="section-sub">新手也能一次成功</text>
+    </view>
+  </view>
+  <view
+    class="featured-card card"
+    wx:if="{{activeCategory === '全部' && !keyword && featured}}"
+    data-id="{{featured.id}}"
+    hover-class="card-press"
+    bindtap="goToDetail"
+  >
+    <view class="featured-visual" style="background: {{featured.color}}">
+      <image wx:if="{{featured.image}}" class="featured-img" src="{{featured.image}}" mode="aspectFill" />
+      <text wx:else class="featured-emoji">{{featured.emoji}}</text>
+      <view class="featured-badge">新手推荐</view>
+    </view>
+    <view class="featured-info">
+      <text class="featured-name">{{featured.name}}</text>
+      <text class="featured-desc">{{featured.subtitle}}</text>
+      <view class="meta-row">
+        <text class="meta-item">⏱ {{featured.duration}} 分钟</text>
+        <text class="meta-item">📊 {{featured.difficulty}}</text>
+        <text class="meta-item">🍚 {{featured.servings}}</text>
+      </view>
+      <view class="start-row">
+        <text class="start-text">看步骤，开始做</text>
+        <text class="start-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜谱列表 -->
+  <view class="section-header list-header">
+    <view class="section-title-wrap">
+      <text class="section-title"><text class="title-mark"></text>全部菜谱</text>
+      <text class="section-sub">共 {{displayRecipes.length}} 道 · 洗切备步骤全都有</text>
+    </view>
+  </view>
+
+  <view class="recipe-grid" wx:if="{{displayRecipes.length > 0}}">
+    <view
+      class="recipe-card card"
+      wx:for="{{displayRecipes}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      hover-class="card-press"
+      bindtap="goToDetail"
+    >
+      <view class="recipe-visual" style="background: {{item.color}}">
+        <image wx:if="{{item.image}}" class="recipe-img" src="{{item.image}}" mode="aspectFill" />
+        <text wx:else class="recipe-emoji">{{item.emoji}}</text>
+        <view class="baby-badge" wx:if="{{item.babyFriendly}}">宝宝爱吃</view>
+      </view>
+      <view class="recipe-body">
+        <text class="recipe-name">{{item.name}}</text>
+        <text class="recipe-subtitle">{{item.subtitle}}</text>
+        <view class="recipe-meta">
+          <text class="meta-dot">⏱ {{item.duration}}分钟</text>
+          <text class="meta-dot">{{item.difficulty}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">🍽️</text>
+    <text class="empty-title">没找到这道菜</text>
+    <text class="empty-desc">换个关键词或分类试试看</text>
+    <view class="empty-reset" hover-class="btn-press" bindtap="resetFilter">看看全部菜谱 →</view>
+  </view>
+
+  <view class="footer-note">用心做菜，慢慢来 · 小膳妈妈陪你每一步 🧡</view>
+</view>

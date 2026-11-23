@@ -1,0 +1,17 @@
+<view class="nk-form">
+  <view class="nk-row">
+    <input
+      class="nk-input"
+      value="{{draft}}"
+      placeholder="宝宝小名，比如「一一」"
+      placeholder-class="nk-placeholder"
+      maxlength="12"
+      confirm-type="done"
+      focus="{{focused}}"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+    />
+    <view class="nk-save" hover-class="nk-press" bindtap="onSave">保存</view>
+  </view>
+  <text class="nk-tip" wx:if="{{tip}}">{{tip}}</text>
+</view>

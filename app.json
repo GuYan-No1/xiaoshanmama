@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/cook/cook",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarTitleText": "小膳妈妈",
+    "navigationBarBackgroundColor": "#FFF0D8",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF9F2",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#9c8d78",
+    "selectedColor": "#f7a83e",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "home.png",
+        "selectedIconPath": "home-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "mine.png",
+        "selectedIconPath": "mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,73 @@
+{
+  "description": "小膳妈妈 · 微信原生小程序（模板配置：请把 appid 换成自己的真实 AppID）",
+  "packOptions": {
+    "ignore": [
+      {
+        "value": ".workbuddy",
+        "type": "folder"
+      },
+      {
+        "value": "data",
+        "type": "folder"
+      },
+      {
+        "value": "scripts",
+        "type": "folder"
+      },
+      {
+        "value": "tools",
+        "type": "folder"
+      },
+      {
+        "value": "utils/recipes-collected.js",
+        "type": "file"
+      },
+      {
+        "value": "小程序项目档案.md",
+        "type": "file"
+      },
+      {
+        "value": "菜品图片制作规范.md",
+        "type": "file"
+      },
+      {
+        "value": "食材安全校验报告.md",
+        "type": "file"
+      },
+      {
+        "value": "运维保障方案.md",
+        "type": "file"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "enhance": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "workbuddy-native-basic",
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
+}

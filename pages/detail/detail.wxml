@@ -1,0 +1,175 @@
+<view class="page" wx:if="{{recipe}}">
+  <!-- 菜品头图 -->
+  <view class="detail-hero" style="background: {{recipe.color}}">
+    <image wx:if="{{recipe.image}}" class="detail-img" src="{{recipe.image}}" mode="widthFix" />
+    <text wx:else class="detail-emoji">{{recipe.emoji}}</text>
+    <view class="hero-shade"></view>
+    <view class="hero-tags">
+      <text class="hero-tag" wx:for="{{recipe.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 菜品信息 -->
+  <view class="info-card card">
+    <view class="info-head">
+      <text class="info-name">{{recipe.name}}</text>
+      <text class="baby-friendly" wx:if="{{recipe.babyFriendly}}">👶 宝宝也能吃</text>
+    </view>
+    <text class="info-desc">{{recipe.desc}}</text>
+    <view class="info-meta">
+      <view class="meta-box"><text class="meta-num">⏱ {{recipe.duration}}</text><text class="meta-label">分钟</text></view>
+      <view class="meta-box"><text class="meta-num">📊 {{recipe.difficulty}}</text><text class="meta-label">难度</text></view>
+      <view class="meta-box"><text class="meta-num">🍚 {{recipe.servings}}</text><text class="meta-label">份量</text></view>
+    </view>
+  </view>
+
+  <!-- 食材清单 -->
+  <view class="section-card card">
+    <view class="section-head">
+      <view class="section-heading">
+        <text class="section-icon">🧺</text>
+        <text class="section-name">食材清单</text>
+      </view>
+      <text class="section-progress">{{mainCheckedCount}}/{{totalMainCount}} 已备齐</text>
+    </view>
+    <view class="ingredient-group">
+      <text class="group-label">主料</text>
+      <view class="ingredient-row" wx:for="{{recipe.ingredients.main}}" wx:key="name">
+        <view class="check-box {{checked['main-' + index] ? 'checked' : ''}}" hover-class="check-press" data-key="main-{{index}}" bindtap="toggleCheck">
+          <text wx:if="{{checked['main-' + index]}}">✓</text>
+        </view>
+        <text class="ingredient-name {{checked['main-' + index] ? 'done' : ''}}">{{item.name}}</text>
+        <text class="ingredient-amount">{{item.amount}}</text>
+      </view>
+    </view>
+    <view class="ingredient-group">
+      <text class="group-label">配料 / 调料</text>
+      <view class="ingredient-row" wx:for="{{recipe.ingredients.extra}}" wx:key="name">
+        <view class="check-box {{checked['extra-' + index] ? 'checked' : ''}}" hover-class="check-press" data-key="extra-{{index}}" bindtap="toggleCheck">
+          <text wx:if="{{checked['extra-' + index]}}">✓</text>
+        </view>
+        <text class="ingredient-name {{checked['extra-' + index] ? 'done' : ''}}">{{item.name}}</text>
+        <text class="ingredient-amount">{{item.amount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签切换：备菜流程 / 分步做法 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'prep' ? 'active' : ''}}" data-tab="prep" bindtap="switchTab">
+      <text>🧼 洗菜备菜</text>
+    </view>
+    <view class="tab-item {{activeTab === 'steps' ? 'active' : ''}}" data-tab="steps" bindtap="switchTab">
+      <text>👨‍🍳 分步做法</text>
+      <text class="tab-count" wx:if="{{stepDoneCount > 0}}">{{stepDoneCount}}/{{totalStepCount}}</text>
+    </view>
+  </view>
+
+  <!-- 备菜流程：洗 / 切 / 备 -->
+  <view class="prep-section" wx:if="{{activeTab === 'prep'}}">
+    <view class="prep-intro">按顺序来，先洗再切最后备好，做菜就不慌啦</view>
+
+    <view class="prep-card card prep-wash-card">
+      <view class="prep-head">
+        <view class="prep-step-badge wash">1</view>
+        <view class="prep-head-text">
+          <text class="prep-step-name">洗菜</text>
+          <text class="prep-step-tip">洗干净，吃着放心</text>
+        </view>
+      </view>
+      <view class="prep-item" wx:for="{{recipe.prep.wash}}" wx:key="*this">
+        <view class="check-box {{checked['prep-wash-' + index] ? 'checked' : ''}}" hover-class="check-press" data-key="prep-wash-{{index}}" bindtap="toggleCheck">
+          <text wx:if="{{checked['prep-wash-' + index]}}">✓</text>
+        </view>
+        <text class="prep-item-text {{checked['prep-wash-' + index] ? 'done' : ''}}">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="prep-card card prep-cut-card">
+      <view class="prep-head">
+        <view class="prep-step-badge cut">2</view>
+        <view class="prep-head-text">
+          <text class="prep-step-name">切菜</text>
+          <text class="prep-step-tip">大小合适，熟得均匀</text>
+        </view>
+      </view>
+      <view class="prep-item" wx:for="{{recipe.prep.cut}}" wx:key="*this">
+        <view class="check-box {{checked['prep-cut-' + index] ? 'checked' : ''}}" hover-class="check-press" data-key="prep-cut-{{index}}" bindtap="toggleCheck">
+          <text wx:if="{{checked['prep-cut-' + index]}}">✓</text>
+        </view>
+        <text class="prep-item-text {{checked['prep-cut-' + index] ? 'done' : ''}}">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="prep-card card prep-ready-card">
+      <view class="prep-head">
+        <view class="prep-step-badge ready">3</view>
+        <view class="prep-head-text">
+          <text class="prep-step-name">备菜就位</text>
+          <text class="prep-step-tip">摆在手边，开火不慌</text>
+        </view>
+      </view>
+      <view class="prep-item" wx:for="{{recipe.prep.ready}}" wx:key="*this">
+        <view class="check-box {{checked['prep-ready-' + index] ? 'checked' : ''}}" hover-class="check-press" data-key="prep-ready-{{index}}" bindtap="toggleCheck">
+          <text wx:if="{{checked['prep-ready-' + index]}}">✓</text>
+        </view>
+        <text class="prep-item-text {{checked['prep-ready-' + index] ? 'done' : ''}}">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分步做法 -->
+  <view class="steps-section" wx:else>
+    <!-- 步骤页的菜品中间态：一张小图 + 菜名 + 进度，滑到做法时仍知道在做哪道菜 -->
+    <view class="dish-strip card">
+      <image wx:if="{{recipe.image}}" class="dish-strip-img" src="{{recipe.image}}" mode="aspectFill" />
+      <text wx:else class="dish-strip-emoji">{{recipe.emoji}}</text>
+      <view class="dish-strip-body">
+        <text class="dish-strip-name">{{recipe.name}}</text>
+        <text class="dish-strip-sub">分步做法 · 已完成 {{stepDoneCount}}/{{totalStepCount}} 步</text>
+      </view>
+    </view>
+
+    <view class="steps-intro">
+      <text wx:if="{{stepDoneCount === totalStepCount && totalStepCount > 0}}">🎉 全部步骤都完成啦，真棒！</text>
+      <text wx:elif="{{stepDoneCount > 0}}">已完成 {{stepDoneCount}}/{{totalStepCount}} 步，继续加油</text>
+      <text wx:else>一步一步来，每步都有小窍门</text>
+    </view>
+    <view class="step-card card" wx:for="{{recipe.steps}}" wx:key="title">
+      <view class="step-head">
+        <view class="step-number {{checked['step-' + index] ? 'done' : ''}}">
+          <text wx:if="{{checked['step-' + index]}}">✓</text>
+          <text wx:else>{{index + 1}}</text>
+        </view>
+        <view class="step-head-text">
+          <text class="step-title">{{item.title}}</text>
+          <text class="step-time">⏱ {{item.time}}</text>
+        </view>
+        <view class="step-check" hover-class="check-press" data-key="step-{{index}}" bindtap="toggleCheck">
+          <view class="check-box {{checked['step-' + index] ? 'checked' : ''}}">
+            <text wx:if="{{checked['step-' + index]}}">✓</text>
+          </view>
+        </view>
+      </view>
+      <text class="step-desc {{checked['step-' + index] ? 'done' : ''}}">{{item.desc}}</text>
+      <view class="step-tip">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">{{item.tip}}</text>
+      </view>
+    </view>
+
+    <view class="reminder-card">
+      <text class="reminder-icon">🧡</text>
+      <view class="reminder-body">
+        <text class="reminder-title">小膳妈妈小贴士</text>
+        <text class="reminder-text">{{recipe.reminder}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <view class="reset-btn" bindtap="resetProgress">↺ 重置进度</view>
+    <button class="cook-btn btn-primary" bindtap="startCooking">▶ 进入做菜模式</button>
+  </view>
+</view>

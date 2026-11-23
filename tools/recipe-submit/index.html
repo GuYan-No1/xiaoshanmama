@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小膳妈妈 · 菜品投稿</title>
+<style>
+  :root {
+    --orange: #F26B3A;
+    --orange-dark: #D95428;
+    --cream: #FFF8F1;
+    --card: #FFFFFF;
+    --ink: #33261F;
+    --muted: #8B7A70;
+    --line: #F0E3D8;
+    --green: #2E9E6B;
+    --red: #D9483B;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
+  header { text-align: center; padding: 10px 0 18px; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
+  header p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 16px rgba(180, 120, 80, .08);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge { background: var(--orange); color: #fff; border-radius: 999px; font-size: 12px; padding: 1px 9px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 5px; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 15px;
+    color: var(--ink);
+    background: #FFFDFB;
+    outline: none;
+  }
+  textarea { resize: vertical; min-height: 68px; }
+  input:focus, select:focus, textarea:focus { border-color: var(--orange); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .row > * { flex: 1; }
+  .row .del, .mini-del {
+    flex: 0 0 auto;
+    border: none;
+    background: #FDEDE9;
+    color: var(--red);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--orange); color: #fff; width: 100%; }
+  .btn-primary:active { background: var(--orange-dark); }
+  .btn-ghost { background: #FFF1E8; color: var(--orange-dark); }
+  .btn-green { background: var(--green); color: #fff; width: 100%; }
+  .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 9px; }
+  .checkline { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; font-size: 14px; }
+  .checkline input { width: 18px; height: 18px; accent-color: var(--orange); }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .tip-box { background: #FFF6EC; border-left: 3px solid var(--orange); padding: 10px 12px; border-radius: 8px; font-size: 13px; color: #7A5A48; margin: 10px 0; }
+  .image-preview { margin-top: 10px; display: flex; align-items: center; gap: 12px; }
+  .image-preview img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+  .image-preview span { font-size: 12px; color: var(--muted); }
+  .pkg-item { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .pkg-item b { font-size: 14px; }
+  .pkg-item small { display: block; color: var(--muted); font-size: 12px; }
+  .empty { color: var(--muted); text-align: center; padding: 18px 0; font-size: 13px; }
+  details summary { cursor: pointer; color: var(--orange-dark); font-size: 14px; font-weight: 600; }
+  details p, details ol { color: #6D5A50; font-size: 13px; }
+  .copybox { width: 100%; min-height: 90px; margin-top: 10px; font-size: 11px; display: none; }
+  .actions { display: grid; gap: 10px; }
+  .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 18px; }
+  @media max-width: 480px { .grid3 { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🍲 小膳妈妈 · 菜品投稿</h1>
+    <p>填一道菜 → 加入投稿包 → 导出发给管理员。导入即上架，安全/图片校验不通过会自动拦下。</p>
+  </header>
+
+  <details>
+    <summary>先看使用说明（30 秒）</summary>
+    <ol>
+      <li>准备一张菜品照片，系统会自动裁成 1:1 方图并压缩到 80KB 内。</li>
+      <li>按顺序填基本信息、食材、洗/切/备、做法步骤、安全提示。</li>
+      <li>点「加入投稿包」，可继续添加下一道；全部填完后点「导出投稿包」。</li>
+      <li>把生成的 <b>.json 文件</b>发给管理员即可。若手机无法下载，点「复制投稿内容」粘到微信里也行。</li>
+    </ol>
+  </details>
+
+  <div class="card">
+    <h2><span class="badge">1</span> 基本信息</h2>
+    <div class="grid2">
+      <div><label>菜品名称 *</label><input id="name" type="text" placeholder="如：香菇滑鸡"></div>
+      <div><label>分类 *</label><select id="category">
+        <option>快手菜</option><option>宝宝辅食</option><option>营养菜</option><option>汤羹</option>
+      </select></div>
+    </div>
+    <div class="grid3">
+      <div><label>用时（分钟）*</label><input id="duration" type="number" min="1" placeholder="15"></div>
+      <div><label>难度 *</label><select id="difficulty"><option>简单</option><option>中等</option><option>困难</option></select></div>
+      <div><label>份数 *</label><input id="servings" type="text" value="2 人份"></div>
+    </div>
+    <div class="grid2">
+      <div><label>表情符号</label><input id="emoji" type="text" value="🍲" maxlength="4"></div>
+      <div><label>卡片底色</label><select id="color">
+        <option value="#FFF1E8">暖橙</option><option value="#E8F6EF">清绿</option>
+        <option value="#FDF3E7">米黄</option><option value="#EAF2FF">淡蓝</option>
+        <option value="#F9E9F0">柔粉</option><option value="#F1F0E8">浅杏</option>
+      </select></div>
+    </div>
+    <label>一句话卖点 *</label><input id="subtitle" type="text" placeholder="如：鲜嫩滑口，宝宝也爱吃">
+    <label>简介 *</label><textarea id="desc" placeholder="这道菜为什么值得做？简短说两句。"></textarea>
+    <label>标签（用逗号分隔）</label><input id="tags" type="text" placeholder="快手,下饭,宝宝爱吃">
+    <label>英文 ID（小写连字符，可留空自动生成）</label><input id="id" type="text" placeholder="如：mushroom-chicken">
+    <div class="checkline"><input id="babyFriendly" type="checkbox"><label for="babyFriendly" style="margin:0">适合宝宝吃</label></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge">2</span> 菜品照片 *</h2>
+    <input id="imageInput" type="file" accept="image/*">
+    <div class="hint">会自动居中裁成 1:1、压缩到 640×640 / 80KB 以内。</div>
+    <div class="image-preview" id="imagePreview" style="display:none">
+      <img id="imageThumb" alt="预览">
+      <span id="imageInfo"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge">3</span> 食材清单</h2>
+    <label>主料 *</label>
+    <div id="mainIngredients"></div>
+    <button class="btn btn-ghost btn-sm" type="button" onclick="addIngredient('main')">＋ 加主料</button>
+    <label>配料 / 调料</label>
+    <div id="extraIngredients"></div>
+    <button class="btn btn-ghost btn-sm" type="button" onclick="addIngredient('extra')">＋ 加配料</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge">4</span> 洗 · 切 · 备</h2>
+    <label>洗菜 *</label><div id="washList"></div>
+    <button class="btn btn-ghost btn-sm" type="button" onclick="addLine('washList')">＋ 加一条</button>
+    <label>切菜 *</label><div id="cutList"></div>
+    <button class="btn btn-ghost btn-sm" type="button" onclick="addLine('cutList')">＋ 加一条</button>
+    <label>备菜 *</label><div id="readyList"></div>
+    <button class="btn btn-ghost btn-sm" type="button" onclick="addLine('readyList')">＋ 加一条</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge">5</span> 做法步骤 *</h2>
+    <div id="stepsList"></div>
+    <button class="btn btn-ghost btn-sm" type="button" onclick="addStep()">＋ 加一步</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge">6</span> 食品安全提示 *</h2>
+    <div class="tip-box">这条会直接展示给做饭的人。涉及宝宝菜时，务必写清过敏原试吃、月龄禁忌、去骨去刺等要点。</div>
+    <textarea id="reminder" placeholder="至少 10 个字。例如：首次给宝宝尝试请先少量试吃并观察 24 小时……"></textarea>
+    <button class="btn btn-ghost btn-sm" type="button" onclick="fillBabyTemplate()">填入宝宝菜安全提示模板</button>
+    <div class="checkline"><input id="safetyConfirm" type="checkbox"><label for="safetyConfirm" style="margin:0">我已确认食材搭配与宝宝禁忌，同意自动上架</label></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" type="button" onclick="addDishToPackage()">加入投稿包</button>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2><span class="badge">7</span> 投稿包 <span id="pkgCount" style="color:var(--muted);font-size:13px">（0 道）</span></h2>
+    <div id="packageList"><div class="empty">还没有菜品，先在上面填一道吧</div></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><label>投稿人</label><input id="author" type="text" value="爱人"></div>
+      <div style="display:flex;align-items:end"><button class="btn btn-green" type="button" onclick="exportPackage()">导出投稿包</button></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:10px" type="button" onclick="copyJson()">复制投稿内容（手机下载失败时用）</button>
+    <textarea id="copyBox" class="copybox" readonly></textarea>
+  </div>
+
+  <div class="footer-note">所有处理都在你的手机本地完成，不会上传到任何服务器。</div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let dishes = [];
+let currentImage = null;
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function genId() {
+  return 'submitted-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+}
+function removeRow(btn) { btn.parentElement.remove(); }
+
+function ingredientRow(type, name, amount) {
+  return '<div class="row">' +
+    '<input class="ing-name" type="text" placeholder="食材名" value="' + esc(name) + '">' +
+    '<input class="ing-amount" type="text" placeholder="用量" value="' + esc(amount) + '">' +
+    '<button class="del" type="button" onclick="removeRow(this)">删</button></div>';
+}
+function addIngredient(type, name, amount) {
+  const box = $(type === 'main' ? 'mainIngredients' : 'extraIngredients');
+  box.insertAdjacentHTML('beforeend', ingredientRow(type, name || '', amount || ''));
+}
+function lineRow(text) {
+  return '<div class="row"><textarea class="prep-text" rows="2" placeholder="写具体做法">' + esc(text) + '</textarea>' +
+    '<button class="del" type="button" onclick="removeRow(this)">删</button></div>';
+}
+function addLine(boxId, text) { $(boxId).insertAdjacentHTML('beforeend', lineRow(text || '')); }
+function stepRow(s) {
+  s = s || {};
+  return '<div class="card" style="margin:0 0 10px;padding:12px;background:#FFFDFB;box-shadow:none">' +
+    '<div class="grid2"><input class="step-title" type="text" placeholder="步骤名，如：热锅滑蛋" value="' + esc(s.title) + '">' +
+    '<input class="step-time" type="text" placeholder="用时，如：2 分钟" value="' + esc(s.time) + '"></div>' +
+    '<textarea class="step-desc" rows="2" placeholder="这一步怎么做">' + esc(s.desc) + '</textarea>' +
+    '<input class="step-tip" type="text" placeholder="小技巧（可留空）" value="' + esc(s.tip) + '">' +
+    '<button class="mini-del" type="button" onclick="this.parentElement.remove()" style="margin-top:8px">删除这一步</button></div>';
+}
+function addStep(s) { $('stepsList').insertAdjacentHTML('beforeend', stepRow(s)); }
+
+function fillBabyTemplate() {
+  $('reminder').value = '含鸡蛋、牛奶、坚果等常见过敏原的菜品，首次给宝宝尝试前请先少量试吃并观察 24 小时；1 岁以下不加盐和蜂蜜，食材彻底煮熟，去骨去刺后再给宝宝食用。';
+  $('babyFriendly').checked = true;
+}
+
+$('imageInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    currentImage = await compressImage(file);
+    $('imageThumb').src = currentImage.data;
+    $('imageInfo').textContent = '已处理：' + currentImage.size + '×' + currentImage.size + ' / 约 ' + Math.round(currentImage.bytes / 1024) + 'KB';
+    $('imagePreview').style.display = 'flex';
+  } catch (err) {
+    alert('图片处理失败，请换一张照片重试。');
+  }
+});
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const attempt = (size, quality) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+          const data = canvas.toDataURL('image/jpeg', quality);
+          const base64 = data.substring(data.indexOf(',') + 1);
+          const bytes = Math.floor(base64.length * 3 / 4);
+          return { data, bytes, size };
+        };
+        let q = 0.82, size = 640, out = attempt(size, q);
+        while (out.bytes > 80 * 1024 && q > 0.5) { q -= 0.06; out = attempt(size, q); }
+        while (out.bytes > 80 * 1024 && size > 480) { size -= 40; out = attempt(size, q); }
+        resolve(out);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function values(selector) {
+  return Array.from(document.querySelectorAll(selector)).map((el) => el.value.trim()).filter(Boolean);
+}
+
+function addDishToPackage() {
+  const name = $('name').value.trim();
+  const duration = Number($('duration').value);
+  const reminder = $('reminder').value.trim();
+  const main = Array.from(document.querySelectorAll('#mainIngredients .row')).map((row) => ({
+    name: row.querySelector('.ing-name').value.trim(),
+    amount: row.querySelector('.ing-amount').value.trim()
+  })).filter((x) => x.name && x.amount);
+  const extra = Array.from(document.querySelectorAll('#extraIngredients .row')).map((row) => ({
+    name: row.querySelector('.ing-name').value.trim(),
+    amount: row.querySelector('.ing-amount').value.trim()
+  })).filter((x) => x.name && x.amount);
+  const wash = values('#washList .prep-text');
+  const cut = values('#cutList .prep-text');
+  const ready = values('#readyList .prep-text');
+  const steps = Array.from(document.querySelectorAll('#stepsList > .card')).map((card) => ({
+    title: card.querySelector('.step-title').value.trim(),
+    time: card.querySelector('.step-time').value.trim(),
+    desc: card.querySelector('.step-desc').value.trim(),
+    tip: card.querySelector('.step-tip').value.trim()
+  })).filter((s) => s.title && s.time && s.desc);
+
+  let id = $('id').value.trim() || genId();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) { alert('英文 ID 只能用小写字母、数字和连字符。'); return; }
+  if (dishes.some((d) => d.recipe.id === id)) { alert('这个 ID 已在投稿包里，请换一个。'); return; }
+  if (!name || !$('subtitle').value.trim() || !$('desc').value.trim()) { alert('菜名、卖点、简介都要填。'); return; }
+  if (!Number.isInteger(duration) || duration <= 0) { alert('用时请填大于 0 的整数分钟。'); return; }
+  if (!currentImage) { alert('请先上传菜品照片。'); return; }
+  if (main.length === 0) { alert('至少填一条主料和用量。'); return; }
+  if (wash.length === 0 || cut.length === 0 || ready.length === 0) { alert('洗、切、备各至少写一条。'); return; }
+  if (steps.length === 0) { alert('至少写一个做法步骤。'); return; }
+  if (reminder.length < 10) { alert('食品安全提示至少 10 个字。'); return; }
+  if (!$('safetyConfirm').checked) { alert('请先勾选食品安全确认。'); return; }
+
+  const recipe = {
+    id,
+    name,
+    emoji: $('emoji').value.trim() || '🍲',
+    image: '/image/dishes/' + id + '.jpg',
+    subtitle: $('subtitle').value.trim(),
+    desc: $('desc').value.trim(),
+    duration,
+    difficulty: $('difficulty').value,
+    servings: $('servings').value.trim() || '2 人份',
+    category: $('category').value,
+    tags: $('tags').value.split(/[,，]/).map((t) => t.trim()).filter(Boolean),
+    babyFriendly: $('babyFriendly').checked,
+    color: $('color').value,
+    ingredients: { main, extra },
+    prep: { wash, cut, ready },
+    steps,
+    reminder
+  };
+  dishes.push({ recipe, imageData: currentImage.data });
+  renderPackage();
+  resetForm();
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function resetForm() {
+  ['name','duration','subtitle','desc','tags','id','reminder'].forEach((k) => $(k).value = '');
+  $('servings').value = '2 人份';
+  $('emoji').value = '🍲';
+  $('babyFriendly').checked = false;
+  $('safetyConfirm').checked = false;
+  $('mainIngredients').innerHTML = '';
+  $('extraIngredients').innerHTML = '';
+  $('washList').innerHTML = '';
+  $('cutList').innerHTML = '';
+  $('readyList').innerHTML = '';
+  $('stepsList').innerHTML = '';
+  $('imageInput').value = '';
+  $('imagePreview').style.display = 'none';
+  currentImage = null;
+  addIngredient('main');
+  addLine('washList'); addLine('cutList'); addLine('readyList');
+  addStep();
+}
+
+function renderPackage() {
+  $('pkgCount').textContent = '（' + dishes.length + ' 道）';
+  if (!dishes.length) {
+    $('packageList').innerHTML = '<div class="empty">还没有菜品，先在上面填一道吧</div>';
+    return;
+  }
+  $('packageList').innerHTML = dishes.map((d, i) =>
+    '<div class="pkg-item"><div><b>' + esc(d.recipe.name) + '</b><small>' + esc(d.recipe.category) + ' · ' + esc(d.recipe.id) + ' · ' + esc(d.recipe.duration) + ' 分钟</small></div>' +
+    '<button class="del" type="button" onclick="removeDish(' + i + ')">移除</button></div>'
+  ).join('');
+}
+function removeDish(i) { dishes.splice(i, 1); renderPackage(); }
+
+function buildPayload() {
+  return {
+    _format: 'xiaoshanmama-submission/v1',
+    version: 1,
+    submittedAt: new Date().toISOString(),
+    author: $('author').value.trim() || '爱人',
+    dishes
+  };
+}
+
+function exportPackage() {
+  if (!dishes.length) { alert('投稿包里还没有菜品。'); return; }
+  const text = JSON.stringify(buildPayload(), null, 2);
+  const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+  a.href = url;
+  a.download = '小膳妈妈-投稿包-' + stamp + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('copyBox').style.display = 'block';
+  $('copyBox').value = text;
+  alert('投稿包已生成。若没看到下载文件，请点「在浏览器中打开」后重试，或用「复制投稿内容」。');
+}
+
+function copyJson() {
+  if (!dishes.length) { alert('投稿包里还没有菜品。'); return; }
+  const text = JSON.stringify(buildPayload(), null, 2);
+  $('copyBox').style.display = 'block';
+  $('copyBox').value = text;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => alert('已复制全部投稿内容，可直接粘到微信里发给管理员。'))
+      .catch(() => fallbackCopy());
+  } else fallbackCopy();
+}
+function fallbackCopy() {
+  $('copyBox').select();
+  $('copyBox').setSelectionRange(0, 999999);
+  try { document.execCommand('copy'); alert('已复制全部投稿内容。'); }
+  catch (e) { alert('请长按下方文本框，全选复制后发给管理员。'); }
+}
+
+addIngredient('main');
+addLine('washList'); addLine('cutList'); addLine('readyList');
+addStep();
+</script>
+</body>
+</html>

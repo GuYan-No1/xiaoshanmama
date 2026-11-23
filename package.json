@@ -1,0 +1,15 @@
+{
+  "name": "xiaoshan-mama",
+  "version": "1.0.0",
+  "private": true,
+  "description": "小膳妈妈微信小程序",
+  "scripts": {
+    "validate": "node scripts/validate-data.js",
+    "build:data": "node scripts/build-data.js",
+    "migrate:legacy": "node scripts/migrate-to-json.js",
+    "image:prepare": "node scripts/prepare-dish-image.js"
+  },
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.71e5d1e.202611161655"
+  }
+}

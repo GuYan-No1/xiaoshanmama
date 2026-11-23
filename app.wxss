@@ -1,0 +1,55 @@
+/* 小膳妈妈 · 全局样式 */
+/* 设计基调：暖橙主色 + 奶油底，统一阴影/圆角/按钮质感 */
+page {
+  min-height: 100%;
+  /* 防止页面整体横向滚动：分类横滑/手势不应带动整页偏移 */
+  width: 100%;
+  overflow-x: hidden;
+  background: #fff9f2;
+  color: #3a3226;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+button {
+  border-radius: 16rpx;
+  border: none;
+}
+
+/* 通用卡片：统一柔和阴影 + 大圆角 */
+.card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  box-shadow: 0 6rpx 24rpx rgba(180, 120, 50, 0.08);
+}
+
+/* 主按钮：暖橙渐变 + 顶部高光 + 按压回弹 */
+.btn-primary {
+  background: linear-gradient(135deg, #ffb457 0%, #f7a83e 45%, #ff8f4d 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 8rpx 20rpx rgba(247, 150, 60, 0.3), inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary::after {
+  border: none;
+}
+
+/* 通用区块标题装饰竖条 */
+.title-mark {
+  display: inline-block;
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #ffb457, #ff8f4d);
+  margin-right: 14rpx;
+  vertical-align: -4rpx;
+}
+
+/* 小标签 */
+.tag {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  line-height: 1.4;
+}

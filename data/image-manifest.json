@@ -1,0 +1,130 @@
+{
+  "rules": {
+    "maxSingleBytes": 81920,
+    "maxTotalBytes": 1363148.8
+  },
+  "count": 24,
+  "totalBytes": 1262366,
+  "images": [
+    {
+      "file": "beef-stew.jpg",
+      "bytes": 62741,
+      "referenced": true
+    },
+    {
+      "file": "blueberry-pancakes.jpg",
+      "bytes": 78487,
+      "referenced": true
+    },
+    {
+      "file": "braised-chicken-wings.jpg",
+      "bytes": 52683,
+      "referenced": true
+    },
+    {
+      "file": "broccoli-shrimp.jpg",
+      "bytes": 61977,
+      "referenced": true
+    },
+    {
+      "file": "chicken-veggie-cubes.jpg",
+      "bytes": 47534,
+      "referenced": true
+    },
+    {
+      "file": "egg-custard.jpg",
+      "bytes": 46940,
+      "referenced": true
+    },
+    {
+      "file": "garlic-broccoli.jpg",
+      "bytes": 67992,
+      "referenced": true
+    },
+    {
+      "file": "garlic-fans-napa.jpg",
+      "bytes": 54357,
+      "referenced": true
+    },
+    {
+      "file": "green-pepper-pork.jpg",
+      "bytes": 33959,
+      "referenced": true
+    },
+    {
+      "file": "minced-meat-tofu-pot.jpg",
+      "bytes": 44799,
+      "referenced": true
+    },
+    {
+      "file": "mushroom-chicken.jpg",
+      "bytes": 58636,
+      "referenced": true
+    },
+    {
+      "file": "onion-mushroom-egg.jpg",
+      "bytes": 69653,
+      "referenced": true
+    },
+    {
+      "file": "potato-chicken-mash.jpg",
+      "bytes": 49542,
+      "referenced": true
+    },
+    {
+      "file": "pumpkin-millet.jpg",
+      "bytes": 48358,
+      "referenced": true
+    },
+    {
+      "file": "salmon-pumpkin-rice-balls.jpg",
+      "bytes": 37635,
+      "referenced": true
+    },
+    {
+      "file": "seaweed-soup.jpg",
+      "bytes": 53723,
+      "referenced": true
+    },
+    {
+      "file": "spinach-cheese-pancake.jpg",
+      "bytes": 59524,
+      "referenced": true
+    },
+    {
+      "file": "steamed-fish.jpg",
+      "bytes": 48721,
+      "referenced": true
+    },
+    {
+      "file": "stir-fried-lotus.jpg",
+      "bytes": 44613,
+      "referenced": true
+    },
+    {
+      "file": "tomato-egg-noodles.jpg",
+      "bytes": 59153,
+      "referenced": true
+    },
+    {
+      "file": "tomato-egg.jpg",
+      "bytes": 64923,
+      "referenced": true
+    },
+    {
+      "file": "winter-melon-shrimp-soup.jpg",
+      "bytes": 40904,
+      "referenced": true
+    },
+    {
+      "file": "winter-melon-shrimp-tofu-soup.jpg",
+      "bytes": 40575,
+      "referenced": true
+    },
+    {
+      "file": "yam-pork-dumplings.jpg",
+      "bytes": 34937,
+      "referenced": true
+    }
+  ]
+}

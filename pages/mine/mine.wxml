@@ -1,0 +1,57 @@
+<view class="page">
+  <!-- 用户信息：微信静默身份不暴露任何账号资料 -->
+  <view class="profile card">
+    <text class="profile-name">{{babyMomLabel}}</text>
+  </view>
+
+  <!-- 设置与进度：宝宝昵称 + 做菜进度合并为同一张连续卡，中间不留空隙
+       做菜进度头部 = 说明 + 在做概要 + 箭头；展开后 = 最近在做的菜 / 空态 -->
+  <view class="settings card">
+    <view class="row" bindtap="openNickname">
+      <text class="row-label">宝宝昵称</text>
+      <text class="row-value">{{babyNickname || '未设置'}}</text>
+      <text class="row-arrow">›</text>
+    </view>
+
+    <view class="progress-head" bindtap="toggleProgress">
+      <view class="progress-head-left">
+        <text class="progress-title">做菜进度</text>
+        <text class="progress-hint">{{progressText}}</text>
+      </view>
+      <view class="progress-head-right">
+        <text class="progress-summary">{{activeSummary}}</text>
+        <text class="progress-chevron {{progressExpanded ? 'expanded' : ''}}">›</text>
+      </view>
+    </view>
+    <view class="progress-body" wx:if="{{progressExpanded}}">
+      <view class="active-row" wx:for="{{activeList}}" wx:key="recipeId" data-id="{{item.recipeId}}" bindtap="openActiveRecipe">
+        <view class="active-body">
+          <text class="active-name">{{item.name}}</text>
+          <text class="active-sub">{{item.sub}}</text>
+        </view>
+        <text class="active-arrow">›</text>
+      </view>
+      <text class="progress-empty" wx:if="{{activeCount === 0}}">还没有在做的菜，去首页挑一道吧</text>
+    </view>
+  </view>
+
+  <text class="footer">用心做菜，慢慢来 · 小膳妈妈</text>
+
+  <!-- 保存提示：页面内自定义 toast，文案与屏幕均居中，2 秒自动消失，fixed 不占文档流 -->
+  <view class="toast" wx:if="{{toastText}}">
+    <text class="toast-text">{{toastText}}</text>
+  </view>
+
+  <!-- 宝宝昵称弹窗：点这一行直接设置，不跳页面
+       遮罩与内容做成兄弟节点，内容区不拦截任何点击事件，输入框可正常聚焦 -->
+  <view class="mask" wx:if="{{showNicknameModal}}">
+    <view class="mask-bg" bindtap="closeNickname"></view>
+    <view class="modal">
+      <text class="modal-title">设置宝宝昵称</text>
+      <nickname-form
+        value="{{babyNickname}}"
+        bind:save="onNicknameSave"
+      />
+    </view>
+  </view>
+</view>

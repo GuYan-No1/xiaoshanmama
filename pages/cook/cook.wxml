@@ -1,0 +1,104 @@
+<view
+  class="page"
+  wx:if="{{recipe}}"
+  bindtouchstart="onTouchStart"
+  bindtouchend="onTouchEnd"
+>
+  <!-- 顶部进度 -->
+  <view class="progress-section">
+    <view class="progress-head">
+      <text class="progress-label">{{finished ? '全部完成' : '第 ' + (current + 1) + ' 步 / 共 ' + total + ' 步'}}</text>
+      <view class="progress-dish">
+        <image wx:if="{{recipe.image}}" class="progress-dish-img" src="{{recipe.image}}" mode="aspectFill" />
+        <text wx:else class="progress-dish-emoji">{{recipe.emoji}}</text>
+        <text class="progress-dish-name">{{recipe.name}}</text>
+      </view>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{finished ? 100 : progressPercent}}%"></view>
+    </view>
+    <view class="step-dots">
+      <view
+        class="step-dot {{finished || index < current ? 'done' : ''}} {{index === current && !finished ? 'current' : ''}}"
+        wx:for="{{recipe.steps}}"
+        wx:key="title"
+        data-index="{{index}}"
+        bindtap="goToStep"
+>{{index + 1}}</view>
+    </view>
+  </view>
+
+  <!-- 当前步骤卡片 -->
+  <view class="step-stage" wx:if="{{!finished}}">
+    <view class="stage-card card {{animClass}}" bindanimationend="onAnimationEnd">
+      <view class="stage-watermark">{{current + 1}}</view>
+
+      <!-- 当前步骤的菜品状态图：有步骤图就显示，没有就占位，不再拿成品图冒充 -->
+      <view class="stage-visual" wx:if="{{recipe.steps[current].image}}">
+        <image class="stage-visual-img" src="{{recipe.steps[current].image}}" mode="aspectFill" />
+        <view class="stage-visual-shade"></view>
+        <text class="stage-visual-label">第 {{current + 1}} 步状态</text>
+      </view>
+      <view class="stage-visual stage-visual-empty" wx:else>
+        <text class="stage-visual-empty-icon">📷</text>
+        <text class="stage-visual-empty-text">本步状态图待补充</text>
+      </view>
+
+      <view class="stage-number">STEP {{current + 1}}</view>
+      <text class="stage-title">{{recipe.steps[current].title}}</text>
+      <view class="stage-time">⏱ 预计 {{recipe.steps[current].time}}</view>
+
+      <view class="stage-divider"></view>
+
+      <text class="stage-desc">{{recipe.steps[current].desc}}</text>
+
+      <view class="stage-tip">
+        <text class="stage-tip-icon">💡</text>
+        <view class="stage-tip-body">
+          <text class="stage-tip-label">妈妈的小窍门</text>
+          <text class="stage-tip-text">{{recipe.steps[current].tip}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 下一步预告 -->
+    <view class="next-preview" wx:if="{{current < total - 1}}">
+      <text class="next-preview-label">下一步预告</text>
+      <text class="next-preview-text">👉 {{recipe.steps[current + 1].title}}</text>
+    </view>
+
+    <!-- 滑动操作提示 -->
+    <view class="swipe-hint" wx:if="{{total > 1}}">
+      <text class="swipe-hint-icon">👈</text>
+      <text class="swipe-hint-text">手上忙着？左右滑动也能翻步骤</text>
+      <text class="swipe-hint-icon">👉</text>
+    </view>
+  </view>
+
+  <!-- 完成页 -->
+  <view class="finish-stage {{animClass}}" wx:else bindanimationend="onAnimationEnd">
+    <view class="finish-halo"></view>
+    <view class="finish-emoji">🎉</view>
+    <text class="finish-title">大功告成！</text>
+    <text class="finish-desc">{{recipe.name}} 做好啦，快趁热端给家人吧～</text>
+    <view class="finish-note card">
+      <text class="finish-note-icon">🧡</text>
+      <text class="finish-note-text">{{recipe.reminder}}</text>
+    </view>
+  </view>
+
+  <!-- 底部控制 -->
+  <view class="controls">
+    <view class="control-btn prev" hover-class="btn-press" bindtap="prevStep">
+      <text class="control-icon">←</text>
+      <text class="control-text">上一步</text>
+    </view>
+    <button class="control-btn next btn-primary" hover-class="btn-press-primary" wx:if="{{!finished}}" bindtap="nextStep">
+      <text class="control-text">{{current === total - 1 ? '完成做菜' : '下一步'}}</text>
+      <text class="control-icon">→</text>
+    </button>
+    <button class="control-btn next btn-primary" hover-class="btn-press-primary" wx:else bindtap="finishCook">
+      <text class="control-text">完成，返回菜谱</text>
+    </button>
+  </view>
+</view>

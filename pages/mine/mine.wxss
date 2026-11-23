@@ -1,0 +1,214 @@
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
+  padding: 32rpx 28rpx 80rpx;
+}
+
+/* 用户信息：朴素白卡，只显示称呼 */
+.profile {
+  padding: 36rpx 30rpx;
+  margin-bottom: 24rpx;
+}
+.profile-name {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #3a3226;
+}
+
+/* 设置 + 做菜进度：同一张连续卡，宝宝昵称行与做菜进度直接相连，不留占位空隙 */
+.settings {
+  padding: 0 30rpx;
+  margin-bottom: 28rpx;
+}
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 100rpx;
+  border-bottom: 2rpx solid #f4ece0;
+}
+.row-label {
+  flex-shrink: 0;
+  font-size: 28rpx;
+  color: #3a3226;
+}
+.row-value {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+  text-align: right;
+  font-size: 26rpx;
+  color: #a08c74;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-arrow {
+  flex-shrink: 0;
+  margin-left: 10rpx;
+  font-size: 32rpx;
+  color: #c9a86f;
+}
+
+/* 做菜进度折叠头：与上面的宝宝昵称行在同一张卡内 */
+.progress-head {
+  display: flex;
+  align-items: center;
+  min-height: 112rpx;
+  padding: 20rpx 0;
+}
+.progress-head-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.progress-title {
+  font-size: 28rpx;
+  color: #3a3226;
+}
+.progress-hint {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #a08c74;
+}
+.progress-head-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin-left: 16rpx;
+}
+.progress-summary {
+  font-size: 24rpx;
+  color: #a08c74;
+}
+.progress-chevron {
+  margin-left: 10rpx;
+  font-size: 32rpx;
+  color: #c9a86f;
+  transition: transform 0.2s ease;
+  transform: rotate(0deg);
+}
+.progress-chevron.expanded {
+  transform: rotate(90deg);
+}
+.progress-body {
+  padding-bottom: 20rpx;
+  border-top: 2rpx solid #f4ece0;
+}
+.progress-empty {
+  display: block;
+  padding: 28rpx 0;
+  font-size: 24rpx;
+  color: #a08c74;
+}
+
+/* 最近在做列表行：可点击回到该菜详情 */
+.active-row {
+  display: flex;
+  align-items: center;
+  min-height: 96rpx;
+  border-bottom: 2rpx solid #f4ece0;
+}
+.active-row:last-child {
+  border-bottom: none;
+}
+.active-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.active-name {
+  font-size: 28rpx;
+  color: #3a3226;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.active-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #a08c74;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.active-arrow {
+  flex-shrink: 0;
+  margin-left: 10rpx;
+  font-size: 32rpx;
+  color: #c9a86f;
+}
+
+/* 落款 */
+.footer {
+  display: block;
+  margin-top: 64rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #c4b49d;
+}
+
+/* 自定义 toast：屏幕居中 + 文案居中，2 秒自动消失，fixed 不占文档流 */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+  max-width: 560rpx;
+  box-sizing: border-box;
+  padding: 24rpx 36rpx;
+  border-radius: 20rpx;
+  background: rgba(58, 46, 30, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.toast-text {
+  font-size: 27rpx;
+  line-height: 1.5;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* 宝宝昵称弹窗：遮罩层与内容层为兄弟节点
+   点遮罩走 .mask-bg 的 closeNickname，内容区不拦截点击，输入框可正常聚焦 */
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mask-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(58, 46, 30, 0.42);
+}
+.modal {
+  position: relative;
+  z-index: 1;
+  width: 620rpx;
+  box-sizing: border-box;
+  padding: 40rpx 36rpx 34rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+}
+.modal-title {
+  display: block;
+  margin-bottom: 30rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #3a3226;
+}
