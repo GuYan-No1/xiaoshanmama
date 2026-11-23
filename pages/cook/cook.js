@@ -1,5 +1,6 @@
 const { getRecipeById } = require('../../utils/recipes.js');
 const progress = require('../../utils/progress.js');
+const settings = require('../../utils/settings.js');
 
 Page({
   data: {
@@ -8,8 +9,20 @@ Page({
     total: 0,
     progressPercent: 0,
     finished: false,
+    // 阶段状态条：基于 startedAt 的正计时（不倒计时），切前后台回来看着接着走
+    elapsedText: '刚开始',
+    stageLabel: '备料中',
     // 步骤切换方向动画：slide-next（新步骤从右进）/ slide-prev（从左进）
     animClass: '',
+  },
+
+  // 刷新阶段状态条：文案与正计时一起算，常驻可信来源
+  refreshStageStatus() {
+    const state = progress.load(this.data.recipe.id);
+    this.setData({
+      elapsedText: progress.elapsedText(state.startedAt),
+      stageLabel: this.data.finished ? '已完成' : '做到第 ' + (this.data.current + 1) + ' 步',
+    });
   },
 
   onLoad(options) {
@@ -32,12 +45,18 @@ Page({
     // 进入做菜模式就算「开始做这道菜」：立刻落一条进度，
     // 中途退出、逐步返回首页后，「我的 - 做菜进度」也能找到它
     this.persistStep(resumed, false);
+    this.refreshStageStatus();
     // 做菜时手占着，保持屏幕常亮，避免频繁息屏点亮
     this.keepScreen(true);
   },
 
   onShow() {
-    if (this.data.recipe && !this.data.finished) this.keepScreen(true);
+    this.setData({ reduceMotion: settings.getReduceMotion() });
+    if (this.data.recipe && !this.data.finished) {
+      this.keepScreen(true);
+      // 回前台按时间戳重算正计时，不依赖被冻结的定时器
+      this.refreshStageStatus();
+    }
   },
 
   onHide() {
@@ -64,6 +83,7 @@ Page({
     });
     // 每次翻页都记下「做到第几步」，中途退出也能在「我的」里续上
     this.persistStep(index, !!markDone);
+    this.refreshStageStatus();
     if (wx.vibrateShort) wx.vibrateShort({ type: 'light' });
   },
 
@@ -153,7 +173,7 @@ Page({
   async finishCook() {
     await this.syncAllStepsDone();
     if (wx.vibrateShort) wx.vibrateShort({ type: 'medium' });
-    wx.showToast({ title: '完成啦，开饭！🎉', icon: 'success', duration: 2000 });
+    wx.showToast({ title: '端上桌啦，辛苦啦', icon: 'success', duration: 2000 });
     // 保存 timer 引用，页面提前卸载时可清理，避免重复 navigateBack
     this._backTimer = setTimeout(() => {
       wx.navigateBack();

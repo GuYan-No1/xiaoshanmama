@@ -1,13 +1,47 @@
 /* 小膳妈妈 · 全局样式 */
-/* 设计基调：暖橙主色 + 奶油底，统一阴影/圆角/按钮质感 */
+/* 设计基调：暖橙主色 + 奶油底，扁平克制，层级靠边框与底色差 */
 page {
   min-height: 100%;
   /* 防止页面整体横向滚动：分类横滑/手势不应带动整页偏移 */
   width: 100%;
   overflow-x: hidden;
-  background: #fff9f2;
-  color: #3a3226;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  /* === 色彩 token（界面设计规范 v1.1） === */
+  --c-orange: #F7A83E;
+  --c-orange-dark: #C77A15;
+  --c-orange-light: #FFF4E2;
+  --c-cream: #FFF0D8;
+  --c-bg: #FFF9F2;
+  --c-ink: #3A3226;
+  --c-wheat: #A08C74;
+  --c-deep-wheat: #7A6A56;
+  --c-gold: #C9A86F;
+  --c-ok: #4A7040;
+  --c-ok-bg: #EDF3E8;
+  --c-warn: #B8412E;
+  --c-warn-bg: #FCEDE8;
+  --c-info: #4E6E7A;
+  --c-info-bg: #EAF0F2;
+  --c-disabled: #C9BDA9;
+  --c-disabled-text: #9B8D77;
+  --c-line: #EDE3D4;
+  --c-card: #FFFFFF;
+  --c-mask: rgba(58, 50, 38, 0.55);
+  --c-inverse: rgba(58, 50, 38, 0.92);
+  --c-shadow: 0 4rpx 24rpx rgba(58, 50, 38, 0.08);
+
+  /* === 字号 token === */
+  --fs-h1: 44rpx;
+  --fs-h2: 32rpx;
+  --fs-body-strong: 28rpx;
+  --fs-body: 28rpx;
+  --fs-caption: 24rpx;
+  --fs-micro: 20rpx;
+  --fs-numeral: 56rpx;
 }
 
 button {
@@ -15,23 +49,57 @@ button {
   border: none;
 }
 
-/* 通用卡片：统一柔和阴影 + 大圆角 */
+/* 通用卡片：白底、圆角、1rpx 边框表达层级（规范禁投影） */
 .card {
-  background: #ffffff;
-  border-radius: 28rpx;
-  box-shadow: 0 6rpx 24rpx rgba(180, 120, 50, 0.08);
+  background: var(--c-card);
+  border-radius: 24rpx;
+  border: 1rpx solid var(--c-line);
 }
 
-/* 主按钮：暖橙渐变 + 顶部高光 + 按压回弹 */
+/* 主按钮：纯色暖橙 + 墨棕字，按下轻微缩放无投影 */
 .btn-primary {
-  background: linear-gradient(135deg, #ffb457 0%, #f7a83e 45%, #ff8f4d 100%);
-  color: #ffffff;
-  font-weight: 700;
-  box-shadow: 0 8rpx 20rpx rgba(247, 150, 60, 0.3), inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: var(--c-orange);
+  color: var(--c-ink);
+  font-size: var(--fs-body-strong);
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  height: 96rpx;
+  border-radius: 20rpx;
+  transition: transform 0.15s ease;
 }
 .btn-primary::after {
   border: none;
+}
+.btn-primary.btn-press {
+  transform: scale(0.98);
+}
+.btn-primary.btn-disabled,
+.btn-primary[disabled] {
+  background: #E8D9C2;
+  color: var(--c-disabled-text);
+}
+
+/* 次按钮：白底 + 橙描边 + 墨棕字 */
+.btn-secondary {
+  background: var(--c-card);
+  color: var(--c-ink);
+  font-size: var(--fs-body-strong);
+  font-weight: 600;
+  height: 96rpx;
+  border-radius: 16rpx;
+  border: 1.5rpx solid var(--c-orange);
+  transition: background 0.15s ease;
+}
+.btn-secondary::after {
+  border: none;
+}
+.btn-secondary.btn-press {
+  background: var(--c-orange-light);
+}
+.btn-secondary.btn-disabled,
+.btn-secondary[disabled] {
+  border-color: var(--c-disabled);
+  color: var(--c-disabled-text);
 }
 
 /* 通用区块标题装饰竖条 */
@@ -40,7 +108,7 @@ button {
   width: 8rpx;
   height: 32rpx;
   border-radius: 999rpx;
-  background: linear-gradient(180deg, #ffb457, #ff8f4d);
+  background: var(--c-orange);
   margin-right: 14rpx;
   vertical-align: -4rpx;
 }
@@ -50,6 +118,13 @@ button {
   display: inline-block;
   padding: 6rpx 18rpx;
   border-radius: 999rpx;
-  font-size: 22rpx;
+  font-size: var(--fs-micro);
   line-height: 1.4;
+}
+
+/* 减少动效：由「我的-设置」开关注入根类 */
+.reduce-motion * {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
 }

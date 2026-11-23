@@ -213,8 +213,18 @@ async function hydrateFromCloud() {
   return { nickname: '', changed: false, error: null };
 }
 
+// 仅清除本机昵称缓存；云端副本保留，换设备登录仍可同步回来
+function clearLocal() {
+  try {
+    wx.removeStorageSync(KEY_NICKNAME);
+  } catch (error) {
+    // 存储不可用时静默忽略
+  }
+}
+
 module.exports = {
   MAX_WIDTH,
+  clearLocal,
   normalize,
   momLabel,
   getLocalState,

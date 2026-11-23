@@ -36,6 +36,7 @@
   right: 0;
   bottom: 0;
   height: 160rpx;
+  /* 功能性图片遮罩，保留 */
   background: linear-gradient(to top, rgba(40, 25, 10, 0.45), transparent);
   z-index: 1;
   pointer-events: none;
@@ -49,13 +50,12 @@
   z-index: 2;
 }
 .hero-tag {
-  background: rgba(255, 255, 255, 0.92);
-  color: #b06a24;
-  font-size: 20rpx;
-  font-weight: 700;
+  background: var(--c-card);
+  color: var(--c-deep-wheat);
+  font-size: var(--fs-micro);
+  font-weight: 600;
   padding: 8rpx 20rpx;
   border-radius: 999rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
 }
 
 /* 信息卡：不再负 margin 压住头图，改为留出间距完整展示菜品照片 */
@@ -64,7 +64,6 @@
   margin-top: 16rpx;
   position: relative;
   z-index: 2;
-  box-shadow: 0 12rpx 36rpx rgba(120, 70, 20, 0.14);
 }
 .info-head {
   display: flex;
@@ -74,22 +73,23 @@
   gap: 12rpx;
 }
 .info-name {
-  font-size: 42rpx;
-  font-weight: 800;
-  color: #3a2e1e;
+  font-size: 40rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: var(--c-ink);
 }
 .baby-friendly {
-  font-size: 21rpx;
-  color: #e0782e;
-  background: #fff2e4;
+  font-size: var(--fs-micro);
+  color: var(--c-deep-wheat);
+  background: var(--c-orange-light);
   padding: 8rpx 18rpx;
   border-radius: 999rpx;
   font-weight: 600;
 }
 .info-desc {
   display: block;
-  font-size: 25rpx;
-  color: #877966;
+  font-size: var(--fs-body-strong);
+  color: var(--c-deep-wheat);
   line-height: 1.7;
   margin-top: 16rpx;
 }
@@ -97,26 +97,26 @@
   display: flex;
   margin-top: 26rpx;
   padding-top: 24rpx;
-  border-top: 2rpx solid #f4efe6;
+  border-top: 1rpx solid var(--c-line);
 }
 .meta-box {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  border-right: 2rpx solid #f4efe6;
+  border-right: 1rpx solid var(--c-line);
 }
 .meta-box:last-child {
   border-right: none;
 }
 .meta-num {
-  font-size: 26rpx;
-  font-weight: 700;
-  color: #5a4b37;
+  font-size: var(--fs-body-strong);
+  font-weight: 600;
+  color: var(--c-ink);
 }
 .meta-label {
-  font-size: 20rpx;
-  color: #ab9d89;
+  font-size: var(--fs-micro);
+  color: var(--c-deep-wheat);
   margin-top: 6rpx;
 }
 
@@ -140,13 +140,14 @@
   font-size: 32rpx;
 }
 .section-name {
-  font-size: 32rpx;
-  font-weight: 800;
-  color: #3a2e1e;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: var(--c-ink);
 }
 .section-progress {
-  font-size: 22rpx;
-  color: #e08a2e;
+  font-size: var(--fs-caption);
+  color: var(--c-deep-wheat);
   font-weight: 600;
 }
 
@@ -156,10 +157,10 @@
 }
 .group-label {
   display: inline-block;
-  font-size: 22rpx;
-  font-weight: 700;
-  color: #c07a2e;
-  background: linear-gradient(135deg, #fff4e6, #ffecd6);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--c-deep-wheat);
+  background: var(--c-orange-light);
   padding: 8rpx 22rpx;
   border-radius: 999rpx;
   margin-bottom: 16rpx;
@@ -167,49 +168,62 @@
 .ingredient-row {
   display: flex;
   align-items: center;
-  padding: 16rpx 0;
-  border-bottom: 2rpx solid #faf6ef;
+  min-height: 96rpx;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid var(--c-line);
 }
 .ingredient-row:last-child {
   border-bottom: none;
 }
 .ingredient-name {
-  font-size: 27rpx;
-  color: #4a3e2d;
+  font-size: var(--fs-body-strong);
+  font-weight: 600;
+  color: var(--c-ink);
   margin-left: 20rpx;
 }
 .ingredient-name.done {
   text-decoration: line-through;
-  color: #b5a894;
+  font-weight: 400;
+  color: var(--c-deep-wheat);
 }
 .ingredient-amount {
   margin-left: auto;
-  font-size: 23rpx;
-  color: #a89a87;
+  font-size: var(--fs-caption);
+  color: var(--c-deep-wheat);
 }
 
-/* 勾选框 */
+/* 勾选框：视觉 40×40，::after 扩热区至 88×88 */
 .check-box {
   width: 40rpx;
   height: 40rpx;
-  border-radius: 12rpx;
-  border: 3rpx solid #e0d5c4;
+  border-radius: 8rpx;
+  border: 1.5rpx solid var(--c-disabled);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 26rpx;
-  color: #fff;
+  position: relative;
+  font-size: var(--fs-caption);
+  color: var(--c-ink);
+}
+.check-box::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 88rpx;
+  height: 88rpx;
+  transform: translate(-50%, -50%);
 }
 .check-box.checked {
-  background: linear-gradient(135deg, #f7a83e, #ff8f4d);
+  background: var(--c-orange);
   border-color: transparent;
 }
 
 /* 标签切换 */
 .tab-bar {
   display: flex;
-  background: #f3ece1;
+  background: var(--c-line);
   border-radius: 999rpx;
   padding: 8rpx;
   margin: 32rpx 0 24rpx;
@@ -219,17 +233,16 @@
   text-align: center;
   padding: 20rpx 0;
   border-radius: 999rpx;
-  font-size: 27rpx;
+  font-size: var(--fs-body-strong);
   font-weight: 600;
-  color: #9c8d78;
+  color: var(--c-deep-wheat);
 }
 .tab-item.active {
-  background: #ffffff;
-  color: #e0782e;
-  box-shadow: 0 4rpx 14rpx rgba(180, 120, 50, 0.12);
+  background: var(--c-card);
+  color: var(--c-ink);
 }
 .tab-count {
-  font-size: 20rpx;
+  font-size: var(--fs-micro);
   margin-left: 8rpx;
   opacity: 0.75;
 }
@@ -237,8 +250,8 @@
 /* 备菜流程 */
 .prep-intro,
 .steps-intro {
-  font-size: 24rpx;
-  color: #a29582;
+  font-size: var(--fs-caption);
+  color: var(--c-deep-wheat);
   margin: 0 8rpx 20rpx;
 }
 .prep-card {
@@ -256,9 +269,9 @@
   bottom: 0;
   width: 8rpx;
 }
-.prep-wash-card::before { background: linear-gradient(180deg, #7fd0de, #5fb8c9); }
-.prep-cut-card::before { background: linear-gradient(180deg, #ffc169, #f0a441); }
-.prep-ready-card::before { background: linear-gradient(180deg, #9ed6a8, #7fbf8a); }
+.prep-wash-card::before { background: var(--c-info); }
+.prep-cut-card::before { background: var(--c-orange); }
+.prep-ready-card::before { background: var(--c-ok); }
 .prep-head {
   display: flex;
   align-items: center;
@@ -272,26 +285,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30rpx;
-  font-weight: 800;
-  color: #fff;
-  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.35), 0 4rpx 10rpx rgba(0, 0, 0, 0.08);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--c-ink);
 }
-.prep-step-badge.wash { background: linear-gradient(135deg, #7fd0de, #5fb8c9); }
-.prep-step-badge.cut { background: linear-gradient(135deg, #ffc169, #f0a441); }
-.prep-step-badge.ready { background: linear-gradient(135deg, #9ed6a8, #7fbf8a); }
+.prep-step-badge.wash { background: var(--c-info-bg); }
+.prep-step-badge.cut { background: var(--c-orange); }
+.prep-step-badge.ready { background: var(--c-ok-bg); }
 .prep-head-text {
   display: flex;
   flex-direction: column;
 }
 .prep-step-name {
-  font-size: 30rpx;
-  font-weight: 800;
-  color: #3a2e1e;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--c-ink);
 }
 .prep-step-tip {
-  font-size: 21rpx;
-  color: #a89a87;
+  font-size: var(--fs-micro);
+  color: var(--c-deep-wheat);
   margin-top: 4rpx;
 }
 .prep-item {
@@ -303,14 +315,14 @@
   margin-top: 2rpx;
 }
 .prep-item-text {
-  font-size: 26rpx;
-  color: #514434;
+  font-size: var(--fs-body-strong);
+  color: var(--c-ink);
   line-height: 1.6;
   margin-left: 20rpx;
 }
 .prep-item-text.done {
   text-decoration: line-through;
-  color: #b5a894;
+  color: var(--c-deep-wheat);
 }
 
 /* 分步做法 */
@@ -324,20 +336,22 @@
   position: sticky;
   top: 16rpx;
   z-index: 5;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--c-card);
+  border: 1rpx solid var(--c-line);
+  border-radius: 16rpx;
 }
 .dish-strip-img {
   width: 96rpx;
   height: 96rpx;
   border-radius: 18rpx;
   flex-shrink: 0;
-  background: #f7f1e8;
+  background: var(--c-orange-light);
 }
 .dish-strip-emoji {
   width: 96rpx;
   height: 96rpx;
   border-radius: 18rpx;
-  background: #fff5e8;
+  background: var(--c-orange-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -351,13 +365,13 @@
   min-width: 0;
 }
 .dish-strip-name {
-  font-size: 30rpx;
-  font-weight: 800;
-  color: #3a2e1e;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--c-ink);
 }
 .dish-strip-sub {
-  font-size: 22rpx;
-  color: #a29582;
+  font-size: var(--fs-caption);
+  color: var(--c-deep-wheat);
 }
 .step-card {
   padding: 30rpx;
@@ -372,17 +386,18 @@
   width: 60rpx;
   height: 60rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f7a83e, #ff8f4d);
-  color: #fff;
-  font-size: 30rpx;
-  font-weight: 800;
+  background: var(--c-orange);
+  color: var(--c-ink);
+  font-size: var(--fs-h2);
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .step-number.done {
-  background: #7fbf8a;
+  background: var(--c-ok);
+  color: var(--c-card);
 }
 .step-head-text {
   display: flex;
@@ -390,13 +405,13 @@
   flex: 1;
 }
 .step-title {
-  font-size: 30rpx;
-  font-weight: 800;
-  color: #3a2e1e;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--c-ink);
 }
 .step-time {
-  font-size: 21rpx;
-  color: #a89a87;
+  font-size: var(--fs-micro);
+  color: var(--c-deep-wheat);
   margin-top: 4rpx;
 }
 .step-check {
@@ -408,44 +423,47 @@
 }
 .step-desc {
   display: block;
-  font-size: 26rpx;
-  color: #514434;
+  font-size: var(--fs-body-strong);
+  color: var(--c-ink);
   line-height: 1.75;
   margin-top: 20rpx;
 }
 .step-desc.done {
-  color: #b0a392;
+  color: var(--c-deep-wheat);
 }
 .step-tip {
   display: flex;
   align-items: flex-start;
-  background: linear-gradient(135deg, #fff9ec, #fff4dd);
-  border-left: 6rpx solid #ffc169;
+  background: var(--c-info-bg);
+  border-left: 6rpx solid var(--c-info);
   border-radius: 12rpx 16rpx 16rpx 12rpx;
   padding: 18rpx 20rpx;
   margin-top: 20rpx;
   gap: 12rpx;
 }
 .tip-icon {
-  font-size: 26rpx;
+  font-size: var(--fs-body-strong);
 }
 .tip-text {
-  font-size: 23rpx;
-  color: #96703a;
+  font-size: var(--fs-caption);
+  color: var(--c-ink);
   line-height: 1.6;
 }
 
+/* 宝宝安全提示卡：A 级常规（信息蓝灰） */
 .reminder-card {
   display: flex;
   align-items: flex-start;
   gap: 16rpx;
-  background: linear-gradient(135deg, #fff2e2, #ffe9d2);
-  border-radius: 24rpx;
+  background: var(--c-info-bg);
+  border-left: 6rpx solid var(--c-info);
+  border-radius: 16rpx;
   padding: 28rpx;
   margin-top: 8rpx;
 }
 .reminder-icon {
   font-size: 40rpx;
+  color: var(--c-info);
 }
 .reminder-body {
   display: flex;
@@ -453,13 +471,13 @@
   flex: 1;
 }
 .reminder-title {
-  font-size: 26rpx;
-  font-weight: 800;
-  color: #b56a26;
+  font-size: var(--fs-body-strong);
+  font-weight: 600;
+  color: var(--c-info);
 }
 .reminder-text {
-  font-size: 24rpx;
-  color: #8a6a42;
+  font-size: var(--fs-caption);
+  color: var(--c-ink);
   line-height: 1.7;
   margin-top: 8rpx;
 }
@@ -474,22 +492,22 @@
   align-items: center;
   gap: 20rpx;
   padding: 20rpx 28rpx calc(20rpx + env(safe-area-inset-bottom));
-  background: rgba(255, 249, 242, 0.96);
-  box-shadow: 0 -8rpx 30rpx rgba(180, 120, 50, 0.08);
+  background: var(--c-card);
+  border-top: 1rpx solid var(--c-line);
 }
 .reset-btn {
   padding: 0 24rpx;
-  font-size: 25rpx;
-  color: #9c8d78;
+  font-size: var(--fs-body-strong);
+  color: var(--c-deep-wheat);
   white-space: nowrap;
 }
 .cook-btn {
   flex: 1;
-  height: 88rpx;
+  height: 96rpx;
   /* 微信 button 自带左右 padding 与内层内容容器，单靠 text-align 会偏右；用 flex 严格居中 */
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  font-size: 30rpx;
+  font-size: var(--fs-body-strong);
 }

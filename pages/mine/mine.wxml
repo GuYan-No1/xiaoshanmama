@@ -1,4 +1,4 @@
-<view class="page">
+<view class="page {{reduceMotion ? 'reduce-motion' : ''}}">
   <!-- 用户信息：微信静默身份不暴露任何账号资料 -->
   <view class="profile card">
     <text class="profile-name">{{babyMomLabel}}</text>
@@ -24,21 +24,54 @@
       </view>
     </view>
     <view class="progress-body" wx:if="{{progressExpanded}}">
-      <view class="active-row" wx:for="{{activeList}}" wx:key="recipeId" data-id="{{item.recipeId}}" bindtap="openActiveRecipe">
-        <view class="active-body">
-          <text class="active-name">{{item.name}}</text>
-          <text class="active-sub">{{item.sub}}</text>
+      <block wx:if="{{doingList.length > 0}}">
+        <text class="group-title">进行中</text>
+        <view class="active-row" wx:for="{{doingList}}" wx:key="recipeId" data-id="{{item.recipeId}}" bindtap="openActiveRecipe">
+          <view class="active-body">
+            <text class="active-name">{{item.name}}</text>
+            <text class="active-sub">{{item.sub}}</text>
+          </view>
+          <text class="row-delete" data-id="{{item.recipeId}}" catchtap="openDeleteConfirm" aria-label="删除这条进度">×</text>
+          <text class="active-arrow">›</text>
         </view>
-        <text class="active-arrow">›</text>
-      </view>
-      <text class="progress-empty" wx:if="{{activeCount === 0}}">还没有在做的菜，去首页挑一道吧</text>
+      </block>
+      <block wx:if="{{doneList.length > 0}}">
+        <text class="group-title">已完成</text>
+        <view class="active-row" wx:for="{{doneList}}" wx:key="recipeId" data-id="{{item.recipeId}}" bindtap="openActiveRecipe">
+          <view class="active-body">
+            <text class="active-name">{{item.name}}</text>
+            <text class="active-sub">{{item.sub}}</text>
+          </view>
+          <text class="row-delete" data-id="{{item.recipeId}}" catchtap="openDeleteConfirm" aria-label="删除这条进度">×</text>
+          <text class="active-arrow">›</text>
+        </view>
+      </block>
+      <text class="progress-empty" wx:if="{{activeCount === 0}}">还没有开火，挑一道菜试试</text>
+    </view>
+  </view>
+
+  <!-- 设置开关 -->
+  <view class="settings card setting-card">
+    <view class="row">
+      <text class="row-label">减少动效</text>
+      <switch
+        class="motion-switch"
+        checked="{{reduceMotion}}"
+        bindchange="onReduceMotionChange"
+        color="#F7A83E"
+        aria-label="减少动效"
+      />
+    </view>
+    <view class="row" bindtap="openClearConfirm">
+      <text class="row-label">清除本机数据</text>
+      <text class="row-arrow">›</text>
     </view>
   </view>
 
   <text class="footer">用心做菜，慢慢来 · 小膳妈妈</text>
 
-  <!-- 保存提示：页面内自定义 toast，文案与屏幕均居中，2 秒自动消失，fixed 不占文档流 -->
-  <view class="toast" wx:if="{{toastText}}">
+  <!-- 保存提示：底部居中，200ms 淡入淡出，2 秒自动消失，fixed 不占文档流 -->
+  <view class="toast {{toastVisible ? 'show' : ''}}" wx:if="{{toastText}}" aria-live="polite">
     <text class="toast-text">{{toastText}}</text>
   </view>
 
@@ -48,10 +81,39 @@
     <view class="mask-bg" bindtap="closeNickname"></view>
     <view class="modal">
       <text class="modal-title">设置宝宝昵称</text>
+      <view class="modal-close" bindtap="closeNickname" aria-label="关闭">×</view>
       <nickname-form
         value="{{babyNickname}}"
         bind:save="onNicknameSave"
       />
+    </view>
+  </view>
+
+  <!-- 单条进度删除确认 -->
+  <view class="mask" wx:if="{{showDeleteConfirm}}">
+    <view class="mask-bg" bindtap="closeDeleteConfirm"></view>
+    <view class="modal">
+      <text class="modal-title">删除进度</text>
+      <view class="modal-close" bindtap="closeDeleteConfirm" aria-label="关闭">×</view>
+      <text class="confirm-text">「{{pendingDeleteName}}」这道不做了？删了就找不回来了哦。</text>
+      <view class="confirm-actions">
+        <button class="btn-secondary confirm-btn" bindtap="closeDeleteConfirm">先不删</button>
+        <button class="confirm-btn confirm-danger" bindtap="confirmDeleteOne">确认删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 清除本机数据确认弹窗 -->
+  <view class="mask" wx:if="{{showClearConfirm}}">
+    <view class="mask-bg" bindtap="closeClearConfirm"></view>
+    <view class="modal">
+      <text class="modal-title">清除本机数据</text>
+      <view class="modal-close" bindtap="closeClearConfirm" aria-label="关闭">×</view>
+      <text class="confirm-text">会删掉本机所有做菜进度和宝宝昵称，删了就找不回来了。</text>
+      <view class="confirm-actions">
+        <button class="btn-secondary confirm-btn" bindtap="closeClearConfirm">先不删</button>
+        <button class="confirm-btn confirm-danger" bindtap="confirmClearAll">确认清除</button>
+      </view>
     </view>
   </view>
 </view>

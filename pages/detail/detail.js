@@ -1,5 +1,6 @@
 const { getRecipeById } = require('../../utils/recipes.js');
 const progress = require('../../utils/progress.js');
+const settings = require('../../utils/settings.js');
 
 // 只统计食材清单的勾选数（main-/extra-），不含备菜步骤，避免「13/8 已备齐」这类错误
 function countIngredientChecked(checked) {
@@ -52,6 +53,7 @@ Page({
 
   // 每次显示都从本机读一次：多菜品各自独立，且跨 24 小时后自动回到未勾选
   onShow() {
+    this.setData({ reduceMotion: settings.getReduceMotion() });
     if (this.data.recipe) this.loadProgress();
   },
 
@@ -65,7 +67,7 @@ Page({
     });
     // 过期只提示一次：load 已删 key，下次 onShow 不会再触发
     if (state.expired) {
-      wx.showToast({ title: '进度已过 24 小时，已重新开始', icon: 'none' });
+      wx.showToast({ title: '上次那道放太久啦，重新来也不迟', icon: 'none' });
     }
   },
 

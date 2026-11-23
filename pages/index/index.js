@@ -1,5 +1,7 @@
-const { recipes, categories } = require('../../utils/recipes.js');
+const { recipes, categories, getRecipeById } = require('../../utils/recipes.js');
 const babyNickname = require('../../utils/baby-nickname.js');
+const progress = require('../../utils/progress.js');
+const settings = require('../../utils/settings.js');
 
 Page({
   data: {
@@ -11,6 +13,8 @@ Page({
     allRecipes: [],
     displayRecipes: [],
     featured: null,
+    // 接着做：本机有进行中进度时，推荐区顶部出现恢复入口
+    continueItem: null,
   },
 
   onLoad() {
@@ -27,6 +31,8 @@ Page({
   async onShow() {
     // 每次进入都重算时段与本地昵称：跨时段、从详情页返回都会刷新
     this.refreshWelcome();
+    this.refreshContinue();
+    this.setData({ reduceMotion: settings.getReduceMotion() });
     // 静默会话就绪后再对齐云端昵称（换设备同步）；云不可用不影响浏览菜谱
     const result = await getApp().ensureSession();
     if (result.unavailable || result.error || !result.data) return;
@@ -105,6 +111,43 @@ Page({
       return matchCategory && matchKeyword;
     });
     this.setData({ displayRecipes: list });
+  },
+
+  // 本机有进行中进度时，构造「接着做」卡数据；无进度或菜谱已下架则不显示
+  refreshContinue() {
+    const active = progress.listActive();
+    if (!active.length) {
+      this.setData({ continueItem: null });
+      return;
+    }
+    const top = active[0];
+    const recipe = getRecipeById(top.recipeId);
+    if (!recipe) {
+      this.setData({ continueItem: null });
+      return;
+    }
+    const stepIndex = top.cookStep >= 0 && top.cookStep < recipe.steps.length
+      ? top.cookStep : 0;
+    this.setData({
+      continueItem: {
+        id: recipe.id,
+        name: recipe.name,
+        image: recipe.image || '',
+        emoji: recipe.emoji || '🍚',
+        color: recipe.color || '#FFF0D8',
+        stepIndex: stepIndex,
+        resumeText: '接着上次第 ' + (stepIndex + 1) + ' 步做',
+      },
+    });
+  },
+
+  // 一键回到上次那一步的做菜模式
+  goToContinue() {
+    const item = this.data.continueItem;
+    if (!item) return;
+    wx.navigateTo({
+      url: '/pages/cook/cook?id=' + item.id,
+    });
   },
 
   goToDetail(event) {

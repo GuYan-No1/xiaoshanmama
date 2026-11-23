@@ -13,8 +13,8 @@
 .profile-name {
   display: block;
   font-size: 40rpx;
-  font-weight: 700;
-  color: #3a3226;
+  font-weight: 600;
+  color: var(--c-ink);
 }
 
 /* 设置 + 做菜进度：同一张连续卡，宝宝昵称行与做菜进度直接相连，不留占位空隙 */
@@ -26,20 +26,20 @@
   display: flex;
   align-items: center;
   min-height: 100rpx;
-  border-bottom: 2rpx solid #f4ece0;
+  border-bottom: 1rpx solid var(--c-line);
 }
 .row-label {
   flex-shrink: 0;
-  font-size: 28rpx;
-  color: #3a3226;
+  font-size: var(--fs-body);
+  color: var(--c-ink);
 }
 .row-value {
   flex: 1;
   min-width: 0;
   margin-left: 20rpx;
   text-align: right;
-  font-size: 26rpx;
-  color: #a08c74;
+  font-size: var(--fs-body-strong);
+  color: var(--c-deep-wheat);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -47,8 +47,8 @@
 .row-arrow {
   flex-shrink: 0;
   margin-left: 10rpx;
-  font-size: 32rpx;
-  color: #c9a86f;
+  font-size: var(--fs-h2);
+  color: var(--c-gold);
 }
 
 /* 做菜进度折叠头：与上面的宝宝昵称行在同一张卡内 */
@@ -65,13 +65,13 @@
   flex-direction: column;
 }
 .progress-title {
-  font-size: 28rpx;
-  color: #3a3226;
+  font-size: var(--fs-body);
+  color: var(--c-ink);
 }
 .progress-hint {
   margin-top: 6rpx;
-  font-size: 22rpx;
-  color: #a08c74;
+  font-size: var(--fs-caption);
+  color: var(--c-deep-wheat);
 }
 .progress-head-right {
   flex-shrink: 0;
@@ -80,13 +80,13 @@
   margin-left: 16rpx;
 }
 .progress-summary {
-  font-size: 24rpx;
-  color: #a08c74;
+  font-size: var(--fs-caption);
+  color: var(--c-deep-wheat);
 }
 .progress-chevron {
   margin-left: 10rpx;
-  font-size: 32rpx;
-  color: #c9a86f;
+  font-size: var(--fs-h2);
+  color: var(--c-gold);
   transition: transform 0.2s ease;
   transform: rotate(0deg);
 }
@@ -95,13 +95,36 @@
 }
 .progress-body {
   padding-bottom: 20rpx;
-  border-top: 2rpx solid #f4ece0;
+  border-top: 1rpx solid var(--c-line);
 }
 .progress-empty {
   display: block;
   padding: 28rpx 0;
-  font-size: 24rpx;
-  color: #a08c74;
+  font-size: var(--fs-caption);
+  color: var(--c-deep-wheat);
+}
+
+/* 进度分组标题 */
+.group-title {
+  display: block;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--c-deep-wheat);
+  letter-spacing: 1rpx;
+  padding: 16rpx 0 4rpx;
+}
+
+/* 单条删除按钮 */
+.row-delete {
+  flex-shrink: 0;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: var(--c-warn);
+  line-height: 1;
 }
 
 /* 最近在做列表行：可点击回到该菜详情 */
@@ -109,7 +132,7 @@
   display: flex;
   align-items: center;
   min-height: 96rpx;
-  border-bottom: 2rpx solid #f4ece0;
+  border-bottom: 1rpx solid var(--c-line);
 }
 .active-row:last-child {
   border-bottom: none;
@@ -121,16 +144,16 @@
   flex-direction: column;
 }
 .active-name {
-  font-size: 28rpx;
-  color: #3a3226;
+  font-size: var(--fs-body);
+  color: var(--c-ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .active-sub {
   margin-top: 4rpx;
-  font-size: 22rpx;
-  color: #a08c74;
+  font-size: var(--fs-caption);
+  color: var(--c-deep-wheat);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -138,8 +161,49 @@
 .active-arrow {
   flex-shrink: 0;
   margin-left: 10rpx;
-  font-size: 32rpx;
-  color: #c9a86f;
+  font-size: var(--fs-h2);
+  color: var(--c-gold);
+}
+
+/* 设置开关卡 */
+.setting-card {
+  margin-top: -8rpx;
+}
+.motion-switch {
+  margin-left: auto;
+  transform: scale(0.85);
+  transform-origin: right center;
+}
+
+/* 清除数据确认弹窗 */
+.confirm-text {
+  display: block;
+  font-size: var(--fs-body);
+  color: var(--c-ink);
+  line-height: 1.7;
+  margin-bottom: 32rpx;
+}
+.confirm-actions {
+  display: flex;
+  gap: 24rpx;
+}
+.confirm-btn {
+  flex: 1;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-body-strong);
+  font-weight: 600;
+  border-radius: 16rpx;
+  line-height: 1.2;
+}
+.confirm-btn::after {
+  border: none;
+}
+.confirm-danger {
+  background: var(--c-warn);
+  color: var(--c-card);
 }
 
 /* 落款 */
@@ -147,31 +211,37 @@
   display: block;
   margin-top: 64rpx;
   text-align: center;
-  font-size: 22rpx;
-  color: #c4b49d;
+  font-size: var(--fs-caption);
+  color: var(--c-deep-wheat);
 }
 
-/* 自定义 toast：屏幕居中 + 文案居中，2 秒自动消失，fixed 不占文档流 */
+/* 自定义 toast：底部居中，距底部安全区上方；2 秒自动消失 */
 .toast {
   position: fixed;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
   z-index: 200;
   max-width: 560rpx;
   box-sizing: border-box;
-  padding: 24rpx 36rpx;
-  border-radius: 20rpx;
-  background: rgba(58, 46, 30, 0.88);
+  padding: 20rpx 32rpx;
+  border-radius: 16rpx;
+  background: var(--c-inverse);
+  box-shadow: var(--c-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.toast.show {
+  opacity: 1;
 }
 .toast-text {
-  font-size: 27rpx;
+  font-size: var(--fs-body);
   line-height: 1.5;
-  color: #ffffff;
+  color: var(--c-cream);
   text-align: center;
 }
 
@@ -194,21 +264,36 @@
   top: 0;
   right: 0;
   bottom: 0;
-  background: rgba(58, 46, 30, 0.42);
+  background: var(--c-mask);
 }
 .modal {
   position: relative;
   z-index: 1;
-  width: 620rpx;
+  width: 600rpx;
   box-sizing: border-box;
   padding: 40rpx 36rpx 34rpx;
-  background: #ffffff;
-  border-radius: 24rpx;
+  background: var(--c-card);
+  border-radius: 32rpx;
+  box-shadow: var(--c-shadow);
 }
 .modal-title {
   display: block;
   margin-bottom: 30rpx;
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #3a3226;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+/* 弹窗关闭按钮 */
+.modal-close {
+  position: absolute;
+  top: 28rpx;
+  right: 28rpx;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  line-height: 1;
+  color: var(--c-deep-wheat);
 }
