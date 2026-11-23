@@ -1,6 +1,8 @@
-<view class="page {{reduceMotion ? 'reduce-motion' : ''}}">
+<view class="page">
   <!-- 顶部欢迎 -->
   <view class="hero">
+    <view class="hero-glow hero-glow-a"></view>
+    <view class="hero-glow hero-glow-b"></view>
     <view class="hero-left">
       <view class="hero-eyebrow-wrap">
         <text class="hero-eyebrow">小膳妈妈 · 每天从容下厨</text>
@@ -43,26 +45,6 @@
     </view>
   </scroll-view>
 
-  <!-- 接着做：本机有进行中进度时出现，一键回到上次那一步 -->
-  <view
-    class="continue-card"
-    wx:if="{{continueItem}}"
-    bindtap="goToContinue"
-    hover-class="card-press"
-    aria-label="接着做：{{continueItem.resumeText}}"
-  >
-    <view class="continue-visual" style="background: {{continueItem.color || '#FFF0D8'}}">
-      <image wx:if="{{continueItem.image}}" class="continue-img" src="{{continueItem.image}}" mode="aspectFill" />
-      <text wx:else class="continue-emoji">{{continueItem.emoji}}</text>
-    </view>
-    <view class="continue-body">
-      <text class="continue-label">接着做</text>
-      <text class="continue-name">{{continueItem.name}}</text>
-      <text class="continue-sub">{{continueItem.resumeText}}</text>
-    </view>
-    <text class="continue-arrow">›</text>
-  </view>
-
   <!-- 今日推荐 -->
   <view class="section-header" wx:if="{{activeCategory === '全部' && !keyword && featured}}">
     <view class="section-title-wrap">
@@ -91,7 +73,7 @@
         <text class="meta-item">🍚 {{featured.servings}}</text>
       </view>
       <view class="start-row">
-        <text class="start-text">开始做菜</text>
+        <text class="start-text">看步骤，开始做</text>
         <text class="start-arrow">→</text>
       </view>
     </view>
@@ -133,8 +115,8 @@
   <!-- 空态 -->
   <view class="empty-state" wx:else>
     <text class="empty-icon">🍽️</text>
-    <text class="empty-title">没找到这道</text>
-    <text class="empty-desc">换个词或看看分类</text>
+    <text class="empty-title">没找到这道菜</text>
+    <text class="empty-desc">换个关键词或分类试试看</text>
     <view class="empty-reset" hover-class="btn-press" bindtap="resetFilter">看看全部菜谱 →</view>
   </view>
 

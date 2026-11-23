@@ -240,35 +240,4 @@ function listActive() {
   return list;
 }
 
-// 清除本机全部做菜进度：只删 xs_progress_ 前缀的 key，不碰昵称等其他缓存
-function clearAll() {
-  let removed = 0;
-  try {
-    const keys = wx.getStorageInfoSync().keys || [];
-    keys.forEach((key) => {
-      if (key.indexOf(PREFIX) !== 0) return;
-      try {
-        wx.removeStorageSync(key);
-        removed += 1;
-      } catch (error) {
-        // 忽略单条删除失败
-      }
-    });
-  } catch (error) {
-    return 0;
-  }
-  return removed;
-}
-
-// 正计时文案：从 startedAt 起累计的分钟数，不倒计时。
-// - 前 1 分钟（<60s）显示「刚开始」，避免刚开火就显示 0 分钟
-// - 用时间戳算差，切前后台/息屏后回前台自动续算，不依赖会被冻结的定时器
-function elapsedText(startedAt) {
-  if (!startedAt) return '刚开始';
-  const ms = Math.max(0, currentTime() - startedAt);
-  const minutes = Math.floor(ms / 60000);
-  if (minutes < 1) return '刚开始';
-  return '已用 ' + minutes + ' 分钟';
-}
-
-module.exports = { TTL, load, save, reset, pruneExpired, listActive, clearAll, elapsedText };
+module.exports = { TTL, load, save, reset, pruneExpired, listActive };

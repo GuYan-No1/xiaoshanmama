@@ -1,5 +1,5 @@
 <view
-  class="page {{reduceMotion ? 'reduce-motion' : ''}}"
+  class="page"
   wx:if="{{recipe}}"
   bindtouchstart="onTouchStart"
   bindtouchend="onTouchEnd"
@@ -14,26 +14,17 @@
         <text class="progress-dish-name">{{recipe.name}}</text>
       </view>
     </view>
-    <!-- 分段进度条：已完成橙、当前段浅金略凸、未完成浅灰 -->
-    <view
-      class="progress-segments"
-      role="progressbar"
-      aria-valuenow="{{finished ? total : current + 1}}"
-      aria-valuemin="1"
-      aria-valuemax="{{total}}"
-      aria-label="做菜进度"
-    >
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{finished ? 100 : progressPercent}}%"></view>
+    </view>
+    <view class="step-dots">
       <view
-        class="progress-segment {{finished || index < current ? 'done' : ''}} {{index === current && !finished ? 'current' : ''}}"
+        class="step-dot {{finished || index < current ? 'done' : ''}} {{index === current && !finished ? 'current' : ''}}"
         wx:for="{{recipe.steps}}"
         wx:key="title"
         data-index="{{index}}"
         bindtap="goToStep"
-      ></view>
-    </view>
-    <!-- 常驻阶段状态条：阶段 + 正计时，不与 toast 冲突 -->
-    <view class="stage-status" wx:if="{{!finished}}" aria-label="做菜状态">
-      <text class="stage-status-text">{{stageLabel}} · {{elapsedText}}</text>
+>{{index + 1}}</view>
     </view>
   </view>
 
@@ -86,8 +77,9 @@
 
   <!-- 完成页 -->
   <view class="finish-stage {{animClass}}" wx:else bindanimationend="onAnimationEnd">
+    <view class="finish-halo"></view>
     <view class="finish-emoji">🎉</view>
-    <text class="finish-title">端上桌啦</text>
+    <text class="finish-title">大功告成！</text>
     <text class="finish-desc">{{recipe.name}} 做好啦，快趁热端给家人吧～</text>
     <view class="finish-note card">
       <text class="finish-note-icon">🧡</text>

@@ -9,43 +9,40 @@
 .nk-input {
   flex: 1;
   min-width: 0;
-  height: 88rpx;
+  height: 76rpx;
   padding: 0 22rpx;
   box-sizing: border-box;
-  background: var(--c-bg, #FFF9F2);
-  border: 1rpx solid var(--c-line, #EDE3D4);
-  border-radius: 16rpx;
-  font-size: var(--fs-body-strong, 28rpx);
-  color: var(--c-ink, #3A3226);
-}
-.nk-input-focus {
-  border-color: var(--c-orange, #F7A83E);
+  background: #fffaf3;
+  border: 2rpx solid #f3e2cb;
+  border-radius: 18rpx;
+  font-size: 26rpx;
+  color: #3a3226;
 }
 .nk-placeholder {
-  color: var(--c-deep-wheat, #7A6A56);
+  color: #b8a992;
 }
 /* 组件样式隔离：不依赖 app.wxss 的 .btn-primary；纯色按钮，保持简洁 */
 .nk-save {
   width: 132rpx;
-  height: 88rpx;
+  height: 76rpx;
   margin-left: 16rpx;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-body-strong, 28rpx);
-  font-weight: 600;
-  border-radius: 16rpx;
-  background: var(--c-orange, #F7A83E);
-  color: var(--c-ink, #3A3226);
+  font-size: 27rpx;
+  font-weight: 700;
+  border-radius: 18rpx;
+  background: #f7a83e;
+  color: #ffffff;
 }
 .nk-press {
-  opacity: 0.96;
+  opacity: 0.8;
 }
 /* 仅在输入非法/超长时出现，正常状态不占文案 */
 .nk-tip {
   display: block;
   margin-top: 14rpx;
-  font-size: var(--fs-micro, 20rpx);
-  color: var(--c-deep-wheat, #7A6A56);
+  font-size: 22rpx;
+  color: #d9791f;
 }
