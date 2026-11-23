@@ -122,8 +122,20 @@ button {
   line-height: 1.4;
 }
 
-/* 减少动效：由「我的-设置」开关注入根类 */
-.reduce-motion * {
+/* 减少动效：由「我的-设置」开关注入根类。
+   微信 wxss 不支持 * 通配选择器，故显式列出所有可带动画/过渡的元素与关键类名。 */
+.reduce-motion view,
+.reduce-motion text,
+.reduce-motion image,
+.reduce-motion button,
+.reduce-motion input,
+.reduce-motion switch,
+.reduce-motion scroll-view,
+.reduce-motion .progress-segment,
+.reduce-motion .btn-primary,
+.reduce-motion .btn-secondary,
+.reduce-motion .finish-stage,
+.reduce-motion .mascot {
   transition-duration: 0s !important;
   animation-duration: 0s !important;
   animation-iteration-count: 1 !important;
